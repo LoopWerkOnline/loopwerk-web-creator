@@ -2,6 +2,7 @@ import { useState } from "react";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 
 import { PhotoHero } from "@/components/PhotoHero";
+import { WorkCalculator } from "@/components/WorkCalculator";
 import { Reveal } from "@/components/Reveal";
 import { Section, Eyebrow } from "@/components/Section";
 import { breadcrumbs, jsonLd, publisher, SITE_URL } from "@/lib/schema";
@@ -331,6 +332,8 @@ function Block({ block, first }: { block: BlogBlock; first: boolean }) {
           ))}
         </div>
       );
+    case "calculator":
+      return <WorkCalculator defaults={block.defaults} rates={block.rates} />;
     case "formula":
       return (
         <div className="mt-4 flex flex-col gap-2 rounded-2xl bg-forest px-6 py-5 text-cream sm:flex-row sm:items-baseline sm:gap-5">

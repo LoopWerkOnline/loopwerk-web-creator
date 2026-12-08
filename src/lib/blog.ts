@@ -38,6 +38,12 @@ export type BlogBlock =
   | { type: "aside"; text: string }
   /** Foto over de volle breedte van de tekstkolom. */
   | { type: "photo"; src: string; alt: string }
+  /** Rekentool: uren en kosten per jaar, met een ingevuld voorbeeld en knoppen voor het uurtarief. */
+  | {
+      type: "calculator";
+      defaults: { perWeek: number; minutes: number; weeks: number; rate: number };
+      rates: { label: string; value: number }[];
+    }
   /** Voorbeeld met foto ernaast (bv. een case). */
   | { type: "feature"; image: string; imageAlt: string; text: string };
 
@@ -704,51 +710,20 @@ export const blogPosts: BlogPost[] = [
       { type: "h2", text: "De som: wat kostte het je echt?" },
       {
         type: "p",
-        text: "Je hebt drie getallen nodig. Schat ze gerust grof; precies hoeft niet.",
+        text: "Je hebt drie getallen nodig en een uurtarief. Schat ze gerust grof; precies hoeft niet. Er staat al een voorbeeld klaar: een verzonnen installatiebedrijf met 15 aanvragen per week.",
       },
       {
-        type: "steps",
-        layout: "grid",
-        numbered: true,
-        items: [
-          {
-            title: "Hoe vaak per week komt het werk langs?",
-            text: "Aanvragen, offertes, orders, planningen: kies er één.",
-          },
-          {
-            title: "Hoeveel minuten voorwerk zit er per keer in?",
-            text: "Niet het vakwerk zelf, zoals het advies of de berekening die ervaring vraagt. Wel alles eromheen: uitvragen, nabellen, overtypen, zoeken.",
-          },
-          {
-            title: "Hoeveel weken per jaar werk je?",
-            text: "Weet je het niet, reken dan met 46.",
-          },
-        ],
-      },
-      {
-        type: "formula",
-        label: "De som",
-        text: "keren per week × minuten × weken ÷ 60 = uren per jaar.",
-      },
-      {
-        type: "p",
-        text: "Een voorbeeld van een verzonnen installatiebedrijf, naast een lege kolom voor jou:",
-      },
-      {
-        type: "table",
-        head: ["", "Voorbeeld", "Jij"],
-        rows: [
-          ["Aanvragen per week", "15", ""],
-          ["Minuten voorwerk per aanvraag", "25", ""],
-          ["Werkweken per jaar", "46", ""],
-          ["Uren per jaar", "287,5", ""],
-          ["× kosten per uur", "€\u00a047,90", ""],
-          ["Kosten per jaar", "± €\u00a013.770", ""],
+        type: "calculator",
+        defaults: { perWeek: 15, minutes: 25, weeks: 46, rate: 47.9 },
+        rates: [
+          { label: "Gemiddeld €\u00a047,90", value: 47.9 },
+          { label: "€\u00a050", value: 50 },
+          { label: "Je eigen uur: €\u00a0500", value: 500 },
         ],
       },
       {
         type: "p",
-        text: "Dat is ruim zeven volle werkweken. Zeven weken per jaar alleen maar uitvragen, nabellen en overtypen. Waarschijnlijk langer dan je zomervakantie.",
+        text: "In het voorbeeld is dat ruim zeven volle werkweken. Zeven weken per jaar alleen maar uitvragen, nabellen en overtypen. Waarschijnlijk langer dan je zomervakantie.",
       },
       {
         type: "p",
