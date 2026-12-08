@@ -50,6 +50,7 @@ function BlogIndex() {
                   src={p.image}
                   alt={p.imageAlt}
                   className="aspect-[4/3] w-full object-cover"
+                  style={p.imagePosition ? { objectPosition: p.imagePosition } : undefined}
                   loading="lazy"
                 />
                 <div className="flex flex-1 flex-col p-7">
