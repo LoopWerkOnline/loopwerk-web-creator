@@ -671,10 +671,6 @@ export const blogPosts: BlogPost[] = [
         type: "p",
         text: "Het jaaroverzicht dat wél iets zegt, krijg je nooit: hoeveel uur je dit jaar kwijt was aan werk dat eigenlijk niet nodig was. Hoe vaak typte je hetzelfde adres over? Hoe vaak stuurde je ‘kun je de maten nog even doorsturen?’ Hoeveel uur zat er in werk dat je in januari ook al deed, en in februari, en in maart?",
       },
-      {
-        type: "p",
-        text: "Dus maken we hem zelf. Eerst de luchtige versie, in Wrapped-stijl. Daarna de som, met echte cijfers en met het uurtarief dat iedere ondernemer in zijn hoofd heeft. En tot slot: wat je er in januari mee doet.",
-      },
       { type: "h2", text: "Jouw werkdag, Wrapped" },
       {
         type: "p",
@@ -760,7 +756,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         type: "p",
-        text: "Dat is ruim zeven volle werkweken. Zeven weken per jaar alleen maar uitvragen, nabellen en overtypen. Waarschijnlijk langer dan je zomervakantie, en goed voor heel wat broodjes.",
+        text: "Dat is ruim zeven volle werkweken. Zeven weken per jaar alleen maar uitvragen, nabellen en overtypen. Waarschijnlijk langer dan je zomervakantie.",
       },
       {
         type: "p",
