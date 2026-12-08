@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowRight } from "lucide-react";
 
 import { PhotoHero } from "@/components/PhotoHero";
 import { Reveal } from "@/components/Reveal";
@@ -44,22 +45,34 @@ function BlogIndex() {
               <Link
                 to="/blog/$slug"
                 params={{ slug: p.slug }}
-                className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-card transition-shadow hover:shadow-md"
+                className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-card transition-[transform,box-shadow,border-color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:border-forest/20 hover:shadow-[0_24px_50px_-28px_rgba(23,43,33,0.45)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
               >
-                <img
-                  src={p.image}
-                  alt={p.imageAlt}
-                  className="aspect-[4/3] w-full object-cover"
-                  loading="lazy"
-                />
+                <div className="relative aspect-[4/3] overflow-hidden">
+                  <img
+                    src={p.image}
+                    alt={p.imageAlt}
+                    className="h-full w-full object-cover transition-transform duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.06] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                    loading="lazy"
+                  />
+                  <div
+                    className="absolute inset-0 bg-gradient-to-t from-ink-hero/40 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+                    aria-hidden="true"
+                  />
+                </div>
                 <div className="flex flex-1 flex-col p-7">
                   <p className="eyebrow text-home-accent">{p.label}</p>
-                  <h2 className="mt-4 flex-1 text-2xl leading-snug group-hover:underline group-hover:underline-offset-4">
+                  <h2 className="mt-4 flex-1 text-2xl leading-snug transition-colors duration-300 group-hover:text-forest">
                     {p.title}
                   </h2>
-                  <p className="mt-6 text-sm text-ink/55">
-                    {p.author.name} · {formatDate(p.date)} · {p.readingMinutes} min lezen
-                  </p>
+                  <div className="mt-6 flex items-center justify-between gap-4">
+                    <p className="text-sm text-ink/55">
+                      {p.author.name} · {formatDate(p.date)} · {p.readingMinutes} min lezen
+                    </p>
+                    <ArrowRight
+                      className="h-5 w-5 shrink-0 -translate-x-2 text-home-accent opacity-0 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0 group-hover:opacity-100"
+                      aria-hidden="true"
+                    />
+                  </div>
                 </div>
               </Link>
             </Reveal>

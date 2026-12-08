@@ -79,6 +79,7 @@ export const cases: CaseStudy[] = [
     imageAlt:
       "Gerenoveerde badkamer met grote grijze wandtegels, ligbad en zwarte kranen, werk van S. Janssen Tegelwerken",
     title: "Opname-app voor badkamerrenovaties",
+    href: "/cases/s-janssen-tegelwerken",
     description:
       "Stijn neemt een badkamerrenovatie op bij de klant thuis. Met de app lopen ze samen alle stappen door, van sloopwerk en leidingwerk tot tegelwerk en kitwerk, en ligt alles meteen vast in plaats van op losse notities.",
     result:

@@ -28,6 +28,7 @@ import { Route as ApiStatusRouteImport } from './routes/api.status'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as CasesIndexRouteImport } from './routes/cases.index'
+import { Route as CasesSJanssenTegelwerkenRouteImport } from './routes/cases.s-janssen-tegelwerken'
 import { Route as CasesSspwZwembadconfiguratorRouteImport } from './routes/cases.sspw-zwembadconfigurator'
 import { Route as OplossingenIndexRouteImport } from './routes/oplossingen.index'
 import { Route as OplossingenSlugRouteImport } from './routes/oplossingen.$slug'
@@ -128,6 +129,12 @@ const CasesIndexRoute = CasesIndexRouteImport.update({
   path: '/cases/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CasesSJanssenTegelwerkenRoute =
+  CasesSJanssenTegelwerkenRouteImport.update({
+    id: '/cases/s-janssen-tegelwerken',
+    path: '/cases/s-janssen-tegelwerken',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const CasesSspwZwembadconfiguratorRoute =
   CasesSspwZwembadconfiguratorRouteImport.update({
     id: '/cases/sspw-zwembadconfigurator',
@@ -168,6 +175,7 @@ export interface FileRoutesByFullPath {
   '/werkwijze': typeof WerkwijzeRoute
   '/api/status': typeof ApiStatusRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/cases/s-janssen-tegelwerken': typeof CasesSJanssenTegelwerkenRoute
   '/cases/sspw-zwembadconfigurator': typeof CasesSspwZwembadconfiguratorRoute
   '/oplossingen/$slug': typeof OplossingenSlugRoute
   '/sectoren/$': typeof SectorenSplatRoute
@@ -193,6 +201,7 @@ export interface FileRoutesByTo {
   '/werkwijze': typeof WerkwijzeRoute
   '/api/status': typeof ApiStatusRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/cases/s-janssen-tegelwerken': typeof CasesSJanssenTegelwerkenRoute
   '/cases/sspw-zwembadconfigurator': typeof CasesSspwZwembadconfiguratorRoute
   '/oplossingen/$slug': typeof OplossingenSlugRoute
   '/sectoren/$': typeof SectorenSplatRoute
@@ -219,6 +228,7 @@ export interface FileRoutesById {
   '/werkwijze': typeof WerkwijzeRoute
   '/api/status': typeof ApiStatusRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/cases/s-janssen-tegelwerken': typeof CasesSJanssenTegelwerkenRoute
   '/cases/sspw-zwembadconfigurator': typeof CasesSspwZwembadconfiguratorRoute
   '/oplossingen/$slug': typeof OplossingenSlugRoute
   '/sectoren/$': typeof SectorenSplatRoute
@@ -246,6 +256,7 @@ export interface FileRouteTypes {
     | '/werkwijze'
     | '/api/status'
     | '/blog/$slug'
+    | '/cases/s-janssen-tegelwerken'
     | '/cases/sspw-zwembadconfigurator'
     | '/oplossingen/$slug'
     | '/sectoren/$'
@@ -271,6 +282,7 @@ export interface FileRouteTypes {
     | '/werkwijze'
     | '/api/status'
     | '/blog/$slug'
+    | '/cases/s-janssen-tegelwerken'
     | '/cases/sspw-zwembadconfigurator'
     | '/oplossingen/$slug'
     | '/sectoren/$'
@@ -296,6 +308,7 @@ export interface FileRouteTypes {
     | '/werkwijze'
     | '/api/status'
     | '/blog/$slug'
+    | '/cases/s-janssen-tegelwerken'
     | '/cases/sspw-zwembadconfigurator'
     | '/oplossingen/$slug'
     | '/sectoren/$'
@@ -322,6 +335,7 @@ export interface RootRouteChildren {
   WerkwijzeRoute: typeof WerkwijzeRoute
   ApiStatusRoute: typeof ApiStatusRoute
   BlogSlugRoute: typeof BlogSlugRoute
+  CasesSJanssenTegelwerkenRoute: typeof CasesSJanssenTegelwerkenRoute
   CasesSspwZwembadconfiguratorRoute: typeof CasesSspwZwembadconfiguratorRoute
   OplossingenSlugRoute: typeof OplossingenSlugRoute
   BlogIndexRoute: typeof BlogIndexRoute
@@ -464,6 +478,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CasesIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/cases/s-janssen-tegelwerken': {
+      id: '/cases/s-janssen-tegelwerken'
+      path: '/cases/s-janssen-tegelwerken'
+      fullPath: '/cases/s-janssen-tegelwerken'
+      preLoaderRoute: typeof CasesSJanssenTegelwerkenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/cases/sspw-zwembadconfigurator': {
       id: '/cases/sspw-zwembadconfigurator'
       path: '/cases/sspw-zwembadconfigurator'
@@ -525,6 +546,7 @@ const rootRouteChildren: RootRouteChildren = {
   WerkwijzeRoute: WerkwijzeRoute,
   ApiStatusRoute: ApiStatusRoute,
   BlogSlugRoute: BlogSlugRoute,
+  CasesSJanssenTegelwerkenRoute: CasesSJanssenTegelwerkenRoute,
   CasesSspwZwembadconfiguratorRoute: CasesSspwZwembadconfiguratorRoute,
   OplossingenSlugRoute: OplossingenSlugRoute,
   BlogIndexRoute: BlogIndexRoute,
