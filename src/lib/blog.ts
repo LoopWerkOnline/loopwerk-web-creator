@@ -766,7 +766,7 @@ export const blogPosts: BlogPost[] = [
         type: "p",
         text: "Waarom €\u00a047,90? Dat kostte een gewerkt uur een Nederlandse werkgever in 2025 gemiddeld, inclusief werkgeverslasten, volgens [Eurostat](https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Hourly_labour_costs). In jouw bedrijf kan dat hoger of lager zijn, dus vul gerust je eigen getal in. Werk je als eigenaar zelf mee? Reken dan met wat je uur waard is als je het aan een klant verkoopt.",
       },
-      { type: "h2", text: "Je uur is €\u00a0500 waard. Toch?" },
+      { type: "h2", text: "Wat is jouw uurtarief?" },
       {
         type: "p",
         text: "Je kent het wel. Vraag een ondernemer wat zijn uur waard is, en het antwoord komt zonder aarzelen: ‘Vijfhonderd euro.’ Minstens. Zeker als het over zijn eigen tijd gaat, en niet over zijn factuur.",
