@@ -665,7 +665,7 @@ export const blogPosts: BlogPost[] = [
     body: [
       {
         type: "p",
-        text: "Rond deze tijd krijg je ze weer: jaaroverzichten. Je muziekapp vertelt welk nummer je 212 keer draaide. Je hardloopapp telt je kilometers. Je bank laat zien hoeveel broodjes je in de middag haalde omdat je weer geen zin had in boterhammen.",
+        text: "Rond deze tijd krijg je ze weer: jaaroverzichten. Je hardloopapp telt je kilometers. Je bank laat zien hoeveel broodjes je in de middag haalde omdat je weer geen zin had in boterhammen.",
       },
       {
         type: "p",
