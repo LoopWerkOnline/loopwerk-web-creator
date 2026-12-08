@@ -59,6 +59,28 @@ const stappen = [
   },
 ];
 
+/** Schermen uit de app, met een verzonnen voorbeeldklant. Bewust geen prijzen van Stijn in beeld. */
+const schermen = [
+  {
+    src: "/cases/s-janssen-app-stap.jpg",
+    alt: "Stap Cementdekvloer in de opname-app: status Afgerond en de keuze Nieuwe cementdekvloer, links alle stappen met vinkjes",
+    t: "Stap voor stap aan tafel",
+    b: "Per stap tikken Stijn en de klant de keuzes aan. Links ziet hij wat al is afgerond.",
+  },
+  {
+    src: "/cases/s-janssen-app-overzicht.jpg",
+    alt: "Overzicht in de opname-app met alle stappen afgerond en de tekst Wat we gaan doen",
+    t: "Alles in één overzicht",
+    b: "Na de laatste stap staat er een overzicht van wat er gaat gebeuren, met de prijsindicatie eronder.",
+  },
+  {
+    src: "/cases/s-janssen-app-document.jpg",
+    alt: "Document voor de klant met logo van S. Janssen Tegelwerken, klantgegevens en de lijst Wat we gaan doen",
+    t: "Meteen een document voor de klant",
+    b: "Als PDF, om te delen of te kopiëren. De klant weet direct wat er wel en niet inbegrepen is.",
+  },
+];
+
 const uitkomsten = [
   "Wat aan tafel besproken wordt, ligt meteen vast in plaats van in notities of WhatsApp.",
   "De klant ziet tijdens het bezoek al wat er gaat gebeuren en wat niet inbegrepen is.",
@@ -187,6 +209,37 @@ function CaseSJanssen() {
               ))}
             </ol>
           </Reveal>
+        </div>
+      </Section>
+
+      <Section tone="shell">
+        <Reveal>
+          <Eyebrow>Uit de app</Eyebrow>
+          <h2 className="mt-5 text-4xl leading-tight md:text-5xl">Zo ziet de opname eruit</h2>
+          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-ink/75">
+            Schermen van de app op de tablet, met een verzonnen voorbeeldklant. De bedragen uit
+            Stijns prijslijst laten we hier bewust weg.
+          </p>
+        </Reveal>
+        <div className="mt-10 grid gap-8 lg:grid-cols-2">
+          {schermen.map((sc, i) => (
+            <Reveal key={sc.src} delay={i * 0.08} className={i === 0 ? "lg:col-span-2" : ""}>
+              <figure className="group">
+                <div className="overflow-hidden rounded-2xl border border-line bg-cream shadow-sm transition-[transform,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-1 group-hover:shadow-[0_24px_50px_-28px_rgba(23,43,33,0.45)] motion-reduce:transition-none">
+                  <img
+                    src={sc.src}
+                    alt={sc.alt}
+                    loading="lazy"
+                    className="block w-full transition-transform duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.02] motion-reduce:transition-none"
+                  />
+                </div>
+                <figcaption className={`mt-4 ${i === 0 ? "max-w-2xl" : ""}`}>
+                  <p className="font-semibold text-ink">{sc.t}</p>
+                  <p className="mt-1 text-base leading-relaxed text-ink/70">{sc.b}</p>
+                </figcaption>
+              </figure>
+            </Reveal>
+          ))}
         </div>
       </Section>
 
