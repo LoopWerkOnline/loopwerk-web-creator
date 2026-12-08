@@ -665,11 +665,11 @@ export const blogPosts: BlogPost[] = [
     body: [
       {
         type: "p",
-        text: "Rond deze tijd krijg je ze weer: jaaroverzichten. Je bank laat zien hoeveel broodjes je in de middag haalde omdat je weer geen zin had in boterhammen. En je ziet bij iedereen weer hun Spotify Wrapped voorbijkomen. Interesseert je eerlijk gezegd totaal niet.",
+        text: "Rond deze tijd krijg je ze weer: jaaroverzichten. Je bank laat zien hoeveel broodjes je tussen de middag haalde, omdat je weer eens geen zin had in boterhammen. En op je telefoon komt van iedereen de Spotify Wrapped voorbij. Leuk voor ze, maar jou zegt het helemaal niks.",
       },
       {
         type: "p",
-        text: "Het overzicht dat wél interessant is, krijg je nooit: hoeveel uur je dit jaar kwijt was aan dingen die eigenlijk niet nodig waren. Hoe vaak typte je dit jaar hetzelfde adres over? Hoe vaak stuurde je ‘kun je de maten nog even doorsturen?’ Hoeveel uur zat er in werk dat je in januari ook al deed, en in februari, en in maart?",
+        text: "Het jaaroverzicht dat wél iets zegt, krijg je nooit: hoeveel uur je dit jaar kwijt was aan werk dat eigenlijk niet nodig was. Hoe vaak typte je hetzelfde adres over? Hoe vaak stuurde je ‘kun je de maten nog even doorsturen?’ Hoeveel uur zat er in werk dat je in januari ook al deed, en in februari, en in maart?",
       },
       {
         type: "p",
