@@ -84,11 +84,7 @@ export function SiteFooter() {
                   LinkedIn
                 </a>
               </li>
-              <li className="pt-2 text-cream/55">
-                {company.address}
-                <br />
-                Postadres, geen bezoekadres
-              </li>
+              <li className="pt-2 text-cream/55">Gevestigd in {company.siteLocation}</li>
             </ul>
           </div>
         </div>

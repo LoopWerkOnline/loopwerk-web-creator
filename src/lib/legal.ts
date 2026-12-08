@@ -8,8 +8,8 @@
  */
 export const legal = {
   privacy: {
-    updated: "2026-10-28",
-    reviewed: "2026-10-28",
+    updated: "2026-12-08",
+    reviewed: "2026-12-08",
     // Wat we verzamelen, waar het heen gaat en wat de bezoeker te zien krijgt.
     watches: [
       "src/routes/contact.tsx",

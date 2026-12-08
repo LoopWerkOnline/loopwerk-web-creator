@@ -162,9 +162,7 @@ const organizationSchema = {
   vatID: company.vatId,
   address: {
     "@type": "PostalAddress",
-    streetAddress: "Lingsweg 11",
-    postalCode: "5931 KX",
-    addressLocality: "Tegelen",
+    addressLocality: company.siteLocation,
     addressCountry: "NL",
   },
   areaServed: "NL",

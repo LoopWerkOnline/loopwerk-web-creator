@@ -27,9 +27,9 @@ function Privacy() {
       updated={formatLegalDate(legal.privacy.updated)}
     >
       <p>
-        {company.name} (hierna: LoopWerk), postadres {company.address} (geen bezoekadres), KvK{" "}
-        {company.kvk}, is verantwoordelijk voor de verwerking van persoonsgegevens via deze website.
-        Vragen? Mail naar <a href={`mailto:${company.email}`}>{company.email}</a>.
+        {company.name} (hierna: LoopWerk), gevestigd in {company.siteLocation}, KvK {company.kvk},
+        is verantwoordelijk voor de verwerking van persoonsgegevens via deze website. Vragen? Mail
+        naar <a href={`mailto:${company.email}`}>{company.email}</a>.
       </p>
 
       <h2>Welke gegevens en waarom</h2>
