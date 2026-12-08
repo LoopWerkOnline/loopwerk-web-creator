@@ -752,7 +752,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         type: "p",
-        text: "Waarom €\u00a047,90? Dat kostte een gewerkt uur een Nederlandse werkgever in 2025 gemiddeld, inclusief werkgeverslasten, volgens [Eurostat](https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Hourly_labour_costs). In jouw bedrijf kan dat hoger of lager zijn, dus vul gerust je eigen getal in. Werk je als eigenaar zelf mee? Reken dan met wat je uur waard is als je het aan een klant verkoopt.",
+        text: "Waarom €\u00a047,90? Dat kostte een gewerkt uur een Nederlandse werkgever in 2025 gemiddeld, alles erbij ([Eurostat](https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Hourly_labour_costs)). Bij jou kan dat meer of minder zijn, vul dan gewoon je eigen getal in. Werk je zelf mee? Reken dan met wat je een klant voor een uur rekent.",
       },
       { type: "h2", text: "Wat is jouw uurtarief?" },
       {
@@ -790,15 +790,15 @@ export const blogPosts: BlogPost[] = [
         items: [
           {
             title: "De foutjes.",
-            text: "Zelfs bij simpele, routinematige handelingen gaat ongeveer één op de tweehonderd keer iets mis, blijkt uit [onderzoek naar menselijke fouten van Raymond Panko](https://arxiv.org/abs/0802.3457). Dat klinkt weinig. Maar wie bij 690 aanvragen per jaar telkens tien gegevens overtypt, doet dat bijna 7.000 keer. Met die vuistregel kom je op zo’n 35 foutjes per jaar: een huisnummer dat net niet klopt, een maat met een nul te veel, een prijs uit de lijst van vorig jaar. De meeste vang je op. Een paar niet, en die merk je pas als de klant belt. Eerlijk is eerlijk: dit is een ruwe schatting, geen meting.",
+            text: "Wie veel overtypt, typt weleens iets verkeerd. Dat is geen slordigheid, dat is gewoon mens zijn. Een huisnummer dat net niet klopt, een maat met een nul te veel, een prijs uit de lijst van vorig jaar. De meeste vang je zelf op. Een paar niet, en die merk je pas als de klant belt. Dan ben je niet alleen tijd kwijt, maar ook een beetje vertrouwen.",
           },
           {
             title: "De aanvragen die afkoelen.",
-            text: "Een aanvraag op de stapel wordt niet beter. [Onderzoek in Harvard Business Review](https://hbr.org/2011/03/the-short-life-of-online-sales-leads) liet zien dat bedrijven die binnen een uur reageerden bijna zeven keer zo vaak een echt gesprek kregen als bedrijven die een uur later belden. Dat onderzoek is Amerikaans en uit 2011, dus de precieze cijfers liggen voor een Nederlandse installateur anders. Het principe niet: wie het eerst reageert, praat het eerst.",
+            text: "Een aanvraag op de stapel wordt niet beter. Wie vrijdag een offerte aanvraagt, vraagt die vaak niet alleen bij jou. Wie als eerste belt, heeft het eerste gesprek. En wie pas dinsdag reageert, hoort nogal eens dat het al geregeld is.",
           },
           {
             title: "Het werk dat er niet van kwam.",
-            text: "Elk uur overtypen is een uur dat niet naar advies, verkoop of je vak ging. En even iemand erbij aannemen is lastig. In het derde kwartaal van 2026 stonden er 92 vacatures open voor elke 100 werklozen, meldt het [CBS](https://www.cbs.nl/nl-nl/nieuws/2026/44/krapte-op-de-arbeidsmarkt-neemt-iets-af). Voor corona lag dat langjarig rond de 32, aldus [DNB](https://www.dnb.nl/actuele-economische-vraagstukken/arbeidsmarkt/). De krapte is minder dan in 2022, maar ruim is anders. Het werk slimmer inrichten gaat vaak sneller dan iemand vinden.",
+            text: "Elk uur overtypen is een uur dat niet naar advies, verkoop of je vak ging. En even iemand erbij aannemen is lastig: volgens het [CBS](https://www.cbs.nl/nl-nl/nieuws/2026/44/krapte-op-de-arbeidsmarkt-neemt-iets-af) staan er nog altijd 92 vacatures open voor elke 100 werklozen. Het werk slimmer inrichten gaat vaak sneller dan iemand vinden.",
           },
         ],
       },
