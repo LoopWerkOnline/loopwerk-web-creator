@@ -396,10 +396,6 @@ export const blogPosts: BlogPost[] = [
         type: "p",
         text: "Precies dat stuk — het ene proces dat steeds terugkomt maar nooit goed is opgelost — is waar wij bij LoopWerk mee bezig zijn.",
       },
-      {
-        type: "p",
-        text: "Bronnen: [Eurostat, Key figures on European business (2026-editie)](https://ec.europa.eu/eurostat/web/products-eurostat-news/w/wdn-20260528-1); [CBS, onderzoek naar het gebruik van AI-technologie door Nederlandse microbedrijven (16 maart 2026)](https://www.cbs.nl/nl-nl/longread/rapportages/2026/gebruik-van-ai-technologie-door-nederlandse-microbedrijven); [OECD, SME Digitalisation for Competitiveness — de D4SME Survey (2025)](https://www.oecd.org/en/publications/sme-digitalisation-for-competitiveness_197e3077-en.html) en [Digitalisation of SMEs](https://www.oecd.org/digital/sme/).",
-      },
     ],
   },
   {
@@ -619,10 +615,6 @@ export const blogPosts: BlogPost[] = [
       {
         type: "p",
         text: "Dat ene terugkerende proces uitzoeken, en samen kijken of het de moeite van automatiseren waard is: daar helpen wij bij LoopWerk graag bij.",
-      },
-      {
-        type: "p",
-        text: "Bronnen: [CBS, Gebruik van AI-technologie door Nederlandse microbedrijven (2026)](https://www.cbs.nl/nl-nl/longread/rapportages/2026/gebruik-van-ai-technologie-door-nederlandse-microbedrijven) en [Bedrijven zetten meer in op automatisering door personeelstekort (3 juni 2026)](https://www.cbs.nl/nl-nl/nieuws/2026/23/bedrijven-zetten-meer-in-op-automatisering-door-personeelstekort); [OECD, SME Digitalisation for Competitiveness — de 2025 D4SME Survey](https://www.oecd.org/en/publications/sme-digitalisation-for-competitiveness_197e3077-en.html); [International Labour Organization, Generative AI and Jobs: A Refined Global Index of Occupational Exposure (2025)](https://www.ilo.org/publications/generative-ai-and-jobs-refined-global-index-occupational-exposure); [McKinsey Global Institute, AI, automation, and the future of work](https://www.mckinsey.com/featured-insights/future-of-work/ai-automation-and-the-future-of-work-ten-things-to-solve-for).",
       },
     ],
   },
