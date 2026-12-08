@@ -665,7 +665,7 @@ export const blogPosts: BlogPost[] = [
     body: [
       {
         type: "p",
-        text: "Rond deze tijd krijg je ze weer: jaaroverzichten. Je bank laat zien hoeveel broodjes je in de middag haalde omdat je weer geen zin had in boterhammen. En overal zie je bij iedereen weer hun Spotify Wrapped voorbijkomen. Interesseert je eerlijk gezegd totaal niet.",
+        text: "Rond deze tijd krijg je ze weer: jaaroverzichten. Je bank laat zien hoeveel broodjes je in de middag haalde omdat je weer geen zin had in boterhammen. En je ziet bij iedereen weer hun Spotify Wrapped voorbijkomen. Interesseert je eerlijk gezegd totaal niet.",
       },
       {
         type: "p",
