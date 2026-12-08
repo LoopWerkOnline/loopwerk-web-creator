@@ -171,18 +171,28 @@ function PromptBlock({ text }: { text: string }) {
   );
 }
 
+/** Anker voor een tussenkop, bv. "De som: wat kostte het je echt?" → "de-som-wat-kostte-het-je-echt". */
+function anchor(text: string) {
+  return text
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[̀-ͯ]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+}
+
 /** Rekentabel: scrolt op smalle schermen horizontaal in plaats van uit beeld te lopen. */
 function TableBlock({ head, rows }: { head: string[]; rows: string[][] }) {
   return (
     <div className="overflow-x-auto rounded-2xl border border-line bg-card">
       <table className="w-full min-w-[320px] border-collapse text-left text-base">
         <thead>
-          <tr className="border-b border-line">
+          <tr className="border-b border-line bg-shell/60">
             {head.map((cell, i) => (
               <th
                 key={i}
                 scope="col"
-                className={`px-4 py-3 font-semibold text-ink md:px-5 ${i ? "w-20 text-right md:w-28" : ""}`}
+                className={`px-4 py-3 font-semibold text-ink md:px-6 ${i ? "w-20 text-right md:w-32" : ""}`}
               >
                 {cell}
               </th>
@@ -190,65 +200,234 @@ function TableBlock({ head, rows }: { head: string[]; rows: string[][] }) {
           </tr>
         </thead>
         <tbody>
-          {rows.map((row, r) => (
-            <tr key={r} className="border-b border-line last:border-0">
-              {row.map((cell, i) =>
-                i === 0 ? (
-                  <th key={i} scope="row" className="px-4 py-3 font-normal text-ink/80 md:px-5">
-                    {cell}
-                  </th>
-                ) : (
-                  <td
-                    key={i}
-                    className={`whitespace-nowrap px-4 py-3 text-right tabular-nums text-ink md:px-5 ${
-                      i === row.length - 1 && !cell ? "bg-cream/60" : ""
-                    }`}
-                  >
-                    {cell}
-                  </td>
-                ),
-              )}
-            </tr>
-          ))}
+          {rows.map((row, r) => {
+            const last = r === rows.length - 1;
+            return (
+              <tr key={r} className={last ? "bg-forest/5" : "border-b border-line"}>
+                {row.map((cell, i) =>
+                  i === 0 ? (
+                    <th
+                      key={i}
+                      scope="row"
+                      className={`px-4 py-3 text-ink/80 md:px-6 ${last ? "font-semibold text-ink" : "font-normal"}`}
+                    >
+                      {cell}
+                    </th>
+                  ) : (
+                    <td
+                      key={i}
+                      className={`whitespace-nowrap px-4 py-3 text-right tabular-nums text-ink md:px-6 ${
+                        last ? "font-semibold" : ""
+                      } ${i === row.length - 1 && !cell ? "border-l border-dashed border-line" : ""}`}
+                    >
+                      {cell}
+                    </td>
+                  ),
+                )}
+              </tr>
+            );
+          })}
         </tbody>
       </table>
     </div>
   );
 }
 
-function Block({ block }: { block: BlogBlock }) {
+function Num({ n }: { n: number }) {
+  return (
+    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-forest text-sm font-semibold text-cream">
+      {n}
+    </span>
+  );
+}
+
+/** Lopende tekst blijft op leesbare breedte; kaders en tabellen mogen de hele kolom gebruiken. */
+const prose = "max-w-[46rem]";
+
+function Block({ block, first }: { block: BlogBlock; first: boolean }) {
   switch (block.type) {
     case "p":
-      return <p className="text-lg leading-relaxed text-ink/80">{withLinks(block.text)}</p>;
+      return (
+        <p
+          className={`${prose} mt-5 leading-relaxed ${
+            first ? "text-xl text-ink md:text-[1.4rem]" : "text-lg text-ink/80"
+          }`}
+        >
+          {withLinks(block.text)}
+        </p>
+      );
     case "h2":
-      return <h2 className="pt-8 text-3xl leading-tight">{block.text}</h2>;
+      return (
+        <h2
+          id={anchor(block.text)}
+          className="mt-12 scroll-mt-28 border-t border-line pt-9 text-3xl leading-tight md:text-4xl"
+        >
+          {block.text}
+        </h2>
+      );
     case "prompt":
-      return <PromptBlock text={block.text} />;
+      return (
+        <div className={`${prose} mt-6`}>
+          <PromptBlock text={block.text} />
+        </div>
+      );
     case "table":
-      return <TableBlock head={block.head} rows={block.rows} />;
+      return (
+        <div className="mt-6">
+          <TableBlock head={block.head} rows={block.rows} />
+        </div>
+      );
     case "sources":
       return (
-        <ul className="space-y-2 text-sm leading-relaxed text-ink/70">
+        <ul className="mt-5 grid gap-x-10 gap-y-2 text-sm leading-relaxed text-ink/70 md:grid-cols-2">
           {block.items.map((item, i) => (
             <li key={i}>{withLinks(item)}</li>
           ))}
         </ul>
       );
+    case "cards":
+      return (
+        <div className="mt-7 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+          {block.items.map((card, i) => (
+            <div key={i} className="rounded-lg bg-[#23362A] p-5 text-cream md:p-6">
+              <p className="eyebrow text-[0.7rem] text-[#D4A07E]">{card.label}</p>
+              <p className="mt-3 font-display text-xl leading-snug first-letter:uppercase md:text-[1.35rem]">
+                {card.text}
+              </p>
+            </div>
+          ))}
+        </div>
+      );
+    case "steps":
+      if (block.layout === "rows") {
+        return (
+          <div className="mt-7 divide-y divide-line rounded-2xl border border-line bg-card">
+            {block.items.map((item, i) => (
+              <div
+                key={i}
+                className="grid gap-2 p-6 md:grid-cols-[13rem_minmax(0,1fr)] md:gap-8 md:p-7"
+              >
+                <p className="font-display text-2xl leading-snug text-ink">{item.title}</p>
+                <p className="text-base leading-relaxed text-ink/80 md:text-lg">
+                  {withLinks(item.text)}
+                </p>
+              </div>
+            ))}
+          </div>
+        );
+      }
+      return (
+        <div
+          className={`mt-7 grid gap-3 sm:grid-cols-2 ${
+            block.items.length === 3 ? "xl:grid-cols-3" : ""
+          }`}
+        >
+          {block.items.map((item, i) => (
+            <div key={i} className="rounded-2xl border border-line bg-card p-5 md:p-6">
+              {block.numbered ? <Num n={i + 1} /> : null}
+              <p className="mt-4 text-lg font-semibold leading-snug text-ink">{item.title}</p>
+              <p className="mt-2 text-base leading-relaxed text-ink/70">{withLinks(item.text)}</p>
+            </div>
+          ))}
+        </div>
+      );
+    case "formula":
+      return (
+        <div className="mt-4 flex flex-col gap-2 rounded-2xl bg-forest px-6 py-5 text-cream sm:flex-row sm:items-baseline sm:gap-5">
+          <p className="eyebrow shrink-0 text-[0.75rem] text-cream/80">{block.label}</p>
+          <p className="font-display text-2xl leading-snug md:text-[1.7rem]">{block.text}</p>
+        </div>
+      );
+    case "checklist":
+      return (
+        <ul className={`${prose} mt-5 space-y-3`}>
+          {block.items.map((item, i) => (
+            <li
+              key={i}
+              className="flex items-center gap-4 rounded-xl border border-line bg-card px-5 py-4 text-lg text-ink"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                className="h-6 w-6 shrink-0 text-forest"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+              >
+                <rect x="3" y="3" width="18" height="18" rx="5" />
+                <path d="m8 12.5 2.7 2.7L16.5 9.5" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+              {item}
+            </li>
+          ))}
+        </ul>
+      );
+    case "aside":
+      return (
+        <aside className="mt-8 rounded-2xl border-l-4 border-copper bg-shell px-6 py-6 md:px-8">
+          <p className="text-lg leading-relaxed text-ink/85">{withLinks(block.text)}</p>
+        </aside>
+      );
+    case "photo":
+      return (
+        <img
+          src={block.src}
+          alt={block.alt}
+          loading="lazy"
+          className="mt-6 aspect-[3/2] w-full rounded-2xl object-cover md:aspect-[21/9]"
+        />
+      );
+    case "feature":
+      return (
+        <div className="mt-6 grid overflow-hidden rounded-2xl border border-line bg-card md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
+          <img
+            src={block.image}
+            alt={block.imageAlt}
+            loading="lazy"
+            className="aspect-[4/3] h-full w-full object-cover md:aspect-auto"
+          />
+          <p className="p-6 text-lg leading-relaxed text-ink/80 md:p-8">{withLinks(block.text)}</p>
+        </div>
+      );
   }
+}
+
+function HeroCards({ cards }: { cards: { label: string; text: string }[] }) {
+  const offsets = ["", "ml-8", "ml-3"];
+  return (
+    <div className="space-y-3" aria-hidden="true">
+      {cards.map((card, i) => (
+        <div
+          key={i}
+          className={`${offsets[i] ?? ""} rounded-lg bg-cream/95 px-5 py-4 text-ink shadow-lg shadow-black/20`}
+        >
+          <p className="eyebrow text-[0.65rem] text-copper">{card.label}</p>
+          <p
+            className={`mt-1.5 font-display leading-snug ${
+              i === cards.length - 1 ? "text-4xl text-copper" : "text-xl"
+            }`}
+          >
+            {card.text}
+          </p>
+        </div>
+      ))}
+    </div>
+  );
 }
 
 function PostPage() {
   const { post } = Route.useLoaderData();
   const related = relatedPosts(post);
+  const toc = post.body.flatMap((b) => (b.type === "h2" ? [b.text] : []));
 
   return (
     <>
       <PhotoHero
         image={post.image}
         imageAlt={post.imageAlt}
-        imagePosition={post.imagePosition}
         eyebrow={post.label}
         title={post.title}
+        aside={post.heroCards ? <HeroCards cards={post.heroCards} /> : undefined}
       >
         <div className="flex items-center gap-4">
           <Avatar author={post.author} />
@@ -267,52 +446,99 @@ function PostPage() {
         </div>
       </PhotoHero>
 
-      <Section tone="cream">
-        <article className="mx-auto max-w-2xl space-y-6">
-          {post.excerptInArticle === false ? null : (
-            <p className="text-xl leading-relaxed text-ink">{post.excerpt}</p>
-          )}
-          {post.body.map((block, i) => (
-            <Block key={i} block={block} />
-          ))}
-        </article>
-
-        <div className="mx-auto mt-14 flex max-w-2xl items-center gap-4 border-t border-line pt-8">
-          <Avatar author={post.author} />
-          <p className="text-sm text-ink/70">
-            Geschreven door{" "}
-            <Link
-              to="/over-loopwerk"
-              hash={post.author.slug}
-              className="font-semibold text-ink underline underline-offset-4 hover:text-home-accent"
-            >
-              {post.author.name}
-            </Link>
-            , {post.author.role.toLowerCase()} van LoopWerk.
-          </p>
-        </div>
-
-        {related.length ? (
-          <div className="mx-auto mt-14 max-w-2xl">
-            <p className="eyebrow text-ink/50">Lees ook</p>
-            <div className="mt-5 grid gap-6 md:grid-cols-2">
-              {related.map((p) => (
-                <Link
-                  key={p.slug}
-                  to="/blog/$slug"
-                  params={{ slug: p.slug }}
-                  className="group rounded-2xl border border-line bg-card p-6"
-                >
-                  <h3 className="text-xl leading-snug group-hover:underline group-hover:underline-offset-4">
-                    {p.title}
-                  </h3>
-                  <p className="mt-3 text-sm text-ink/60">{p.readingMinutes} min lezen</p>
-                </Link>
+      <section className="bg-cream text-ink">
+        <div className="mx-auto grid max-w-6xl gap-12 px-5 py-14 md:py-20 lg:grid-cols-[minmax(0,1fr)_15rem] lg:gap-16">
+          <div className="min-w-0">
+            <article>
+              {post.excerptInArticle === false ? null : (
+                <p className={`${prose} text-xl leading-relaxed text-ink`}>{post.excerpt}</p>
+              )}
+              {post.body.map((block, i) => (
+                <Block key={i} block={block} first={i === 0 && post.excerptInArticle === false} />
               ))}
+            </article>
+
+            <div className="mt-14 flex items-center gap-4 border-t border-line pt-8">
+              <Avatar author={post.author} />
+              <p className="text-sm text-ink/70">
+                Geschreven door{" "}
+                <Link
+                  to="/over-loopwerk"
+                  hash={post.author.slug}
+                  className="font-semibold text-ink underline underline-offset-4 hover:text-home-accent"
+                >
+                  {post.author.name}
+                </Link>
+                , {post.author.role.toLowerCase()} van LoopWerk.
+              </p>
             </div>
+
+            {related.length ? (
+              <div className="mt-12">
+                <p className="eyebrow text-ink/70">Lees ook</p>
+                <div className="mt-5 grid gap-4 md:grid-cols-2">
+                  {related.map((p) => (
+                    <Link
+                      key={p.slug}
+                      to="/blog/$slug"
+                      params={{ slug: p.slug }}
+                      className="group flex gap-4 overflow-hidden rounded-2xl border border-line bg-card p-3 transition-shadow hover:shadow-md"
+                    >
+                      <img
+                        src={p.image}
+                        alt=""
+                        loading="lazy"
+                        className="h-24 w-24 shrink-0 rounded-xl object-cover"
+                      />
+                      <div className="py-1 pr-2">
+                        <p className="eyebrow text-[0.65rem] text-[#93603F]">{p.label}</p>
+                        <h3 className="mt-2 text-lg leading-snug group-hover:underline group-hover:underline-offset-4">
+                          {p.title}
+                        </h3>
+                        <p className="mt-1 text-sm text-ink/70">{p.readingMinutes} min lezen</p>
+                      </div>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            ) : null}
           </div>
-        ) : null}
-      </Section>
+
+          {toc.length > 2 ? (
+            <aside className="hidden lg:block">
+              <nav aria-label="In dit artikel" className="sticky top-28">
+                <p className="eyebrow text-ink/70">In dit artikel</p>
+                <ol className="mt-4 space-y-2.5 border-l border-line">
+                  {toc.map((text) => (
+                    <li key={text}>
+                      <a
+                        href={`#${anchor(text)}`}
+                        className="-ml-px block border-l border-transparent pl-4 text-sm leading-snug text-ink/65 transition-colors hover:border-forest hover:text-ink"
+                      >
+                        {text}
+                      </a>
+                    </li>
+                  ))}
+                </ol>
+                <div className="mt-8 flex flex-col gap-2">
+                  <Link
+                    to="/contact"
+                    className="rounded-full bg-home-accent px-5 py-2.5 text-center text-sm font-semibold text-white transition-opacity hover:opacity-90"
+                  >
+                    Bespreek je proces
+                  </Link>
+                  <Link
+                    to="/scan"
+                    className="rounded-full border border-line px-5 py-2.5 text-center text-sm font-semibold text-ink transition-colors hover:bg-shell"
+                  >
+                    Doe de scan
+                  </Link>
+                </div>
+              </nav>
+            </aside>
+          ) : null}
+        </div>
+      </section>
 
       <Section tone="ink">
         <Reveal>
