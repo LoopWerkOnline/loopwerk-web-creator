@@ -3,8 +3,10 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Section, Eyebrow } from "@/components/Section";
 import { VideoFrame } from "@/components/VideoFrame";
 import { Reveal } from "@/components/Reveal";
+import { jsonLd, SITE_URL } from "@/lib/schema";
 import { RecognitionFlow } from "@/components/infographics";
-const demoVideo = "/cases/SSPW_configurator_demo_V2_HQ.mp4";
+const demoVideo = "/cases/sspw-configurator-demo.mp4";
+const demoPoster = "/cases/sspw-configurator-demo.jpg";
 import { solutions, sectors } from "@/lib/content";
 import { CaseReviewShort } from "@/components/CaseReview";
 import { SSPW_CONFIGURATOR_URL, SSPW_REVIEW } from "@/lib/cases";
@@ -48,6 +50,17 @@ export const Route = createFileRoute("/")({
       { property: "og:description", content: description },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+    ],
+    // Sitenaam voor Google: WebSite-gegevens op de homepage.
+    scripts: [
+      jsonLd({
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        name: "LoopWerk",
+        alternateName: ["Loopwerk Online", "loopwerkonline.nl"],
+        url: `${SITE_URL}/`,
+        inLanguage: "nl-NL",
+      }),
     ],
   }),
   component: Index,
@@ -256,6 +269,7 @@ function Index() {
           <Reveal>
             <VideoFrame
               src={demoVideo}
+              poster={demoPoster}
               alt="Demo van de SSPW-zwembadconfigurator: van opties kiezen tot complete aanvraag"
               label="Zwembadconfigurator demo"
               variant="dark"

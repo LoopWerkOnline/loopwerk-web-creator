@@ -9,14 +9,18 @@ import {
 } from "@/components/ui/accordion";
 import type { FaqItem } from "@/lib/content";
 
-/** Uitklapbare vragen met per antwoord een link verder de site in. Gebruikt op /faq en de oplossingspagina's. */
+/**
+ * Uitklapbare vragen met per antwoord een link verder de site in. Gebruikt op /faq en de oplossingspagina's.
+ * Antwoorden staan altijd in de HTML (forceMount, dicht = display:none), zodat Google ze leest
+ * en de FAQPage-data overeenkomt met de zichtbare pagina.
+ */
 export function FaqList({ items }: { items: FaqItem[] }) {
   return (
     <Accordion type="single" collapsible>
       {items.map((item, i) => (
         <AccordionItem key={item.q} value={`item-${i}`}>
           <AccordionTrigger className="text-lg leading-snug text-ink">{item.q}</AccordionTrigger>
-          <AccordionContent className="leading-relaxed text-ink/70">
+          <AccordionContent forceMount className="leading-relaxed text-ink/70">
             <p>{item.a}</p>
             {item.link ? (
               <Link

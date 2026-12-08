@@ -9,27 +9,43 @@
  */
 
 export type BlogBlock =
+  /** Lopende tekst. Een bron als link: [tekst](https://…) */
   | { type: "p"; text: string }
   | { type: "h2"; text: string }
   /** Een prompt die de lezer kan kopiëren. Tekst tussen [haken] vult de lezer zelf in. */
   | { type: "prompt"; text: string };
 
-export type BlogAuthor = { name: string; initials: string; role: string; color: string };
+export type BlogAuthor = {
+  name: string;
+  initials: string;
+  role: string;
+  color: string;
+  /** Anker op /over-loopwerk en bestandsnaam van de foto in public/team/. */
+  slug: string;
+};
 
 /** Schrijvers; gelijk aan het team op /over-loopwerk. */
 export const blogAuthors = {
-  levi: { name: "Levi Kempen", initials: "LK", role: "Mede-oprichter", color: "var(--forest)" },
+  levi: {
+    name: "Levi Kempen",
+    initials: "LK",
+    role: "Mede-oprichter",
+    color: "var(--forest)",
+    slug: "levi-kempen",
+  },
   gianni: {
     name: "Gianni Geurtjens",
     initials: "GG",
     role: "Mede-oprichter",
     color: "var(--home-accent)",
+    slug: "gianni-geurtjens",
   },
   shaquil: {
     name: "Shaquil Reyes",
     initials: "SR",
     role: "Mede-oprichter",
     color: "var(--ink-hero)",
+    slug: "shaquil-reyes",
   },
 } satisfies Record<string, BlogAuthor>;
 
@@ -169,7 +185,7 @@ export const blogPosts: BlogPost[] = [
     author: blogAuthors.gianni,
     readingMinutes: 7,
     label: "Eerlijk advies",
-    image: "/oplossingen/opl-5.png",
+    image: "/oplossingen/opl-5.jpg",
     imageAlt: "Ondernemer aan de telefoon die aantekeningen maakt achter zijn laptop",
     body: [
       {
@@ -192,7 +208,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         type: "p",
-        text: "In 2025 had 31,2% van de kleine Europese bedrijven een zeer lage digitale intensiteit. Bij grote bedrijven was dat slechts 3,7%. Aan de andere kant had 42,7% van de grote bedrijven een zeer hoge digitale intensiteit, tegenover 7,3% van de kleine bedrijven (bron: Eurostat, 2026).",
+        text: "In 2025 had 31,2% van de kleine Europese bedrijven een zeer lage digitale intensiteit. Bij grote bedrijven was dat slechts 3,7%. Aan de andere kant had 42,7% van de grote bedrijven een zeer hoge digitale intensiteit, tegenover 7,3% van de kleine bedrijven (bron: [Eurostat, 2026](https://ec.europa.eu/eurostat/web/products-eurostat-news/w/wdn-20260528-1)).",
       },
       {
         type: "p",
@@ -204,7 +220,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         type: "p",
-        text: "Juist voor die kleinere bedrijven geeft onderzoek van het CBS meer inzicht. Het CBS onderzocht Nederlandse microbedrijven met 2 tot 9 werkzame personen. In 2025 gebruikte 13,8% van deze bedrijven minimaal één van zeven onderzochte AI-technologieën. Bij bedrijven met 10 tot 249 werkzame personen was dat 29,8%, en bij grote bedrijven met 250 of meer werkzame personen 66,2% (bron: CBS, 2026).",
+        text: "Juist voor die kleinere bedrijven geeft onderzoek van het CBS meer inzicht. Het CBS onderzocht Nederlandse microbedrijven met 2 tot 9 werkzame personen. In 2025 gebruikte 13,8% van deze bedrijven minimaal één van zeven onderzochte AI-technologieën. Bij bedrijven met 10 tot 249 werkzame personen was dat 29,8%, en bij grote bedrijven met 250 of meer werkzame personen 66,2% (bron: [CBS, 2026](https://www.cbs.nl/nl-nl/longread/rapportages/2026/gebruik-van-ai-technologie-door-nederlandse-microbedrijven)).",
       },
       {
         type: "p",
@@ -218,7 +234,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         type: "p",
-        text: "De OECD noemt beperkte interne capaciteit daarom als een belangrijke belemmering voor digitalisering bij kleinere bedrijven. Ook uit de OECD D4SME Survey van 2025 blijkt dat tijd een rol speelt: 39% van de ondervraagde mkb-bedrijven noemde onvoldoende tijd voor training als uitdaging bij digitalisering (bron: OECD, 2025).",
+        text: "De OECD noemt beperkte interne capaciteit daarom als een belangrijke belemmering voor digitalisering bij kleinere bedrijven. Ook uit de OECD D4SME Survey van 2025 blijkt dat tijd een rol speelt: 39% van de ondervraagde mkb-bedrijven noemde onvoldoende tijd voor training als uitdaging bij digitalisering (bron: [OECD, 2025](https://www.oecd.org/en/publications/sme-digitalisation-for-competitiveness_197e3077-en.html)).",
       },
       {
         type: "p",
@@ -231,7 +247,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         type: "p",
-        text: "In de OECD D4SME Survey noemde 40% van de onderzochte bedrijven onderhoudskosten van digitale oplossingen als uitdaging. Hardwarekosten werden door 32% genoemd (bron: OECD, 2025).",
+        text: "In de OECD D4SME Survey noemde 40% van de onderzochte bedrijven onderhoudskosten van digitale oplossingen als uitdaging. Hardwarekosten werden door 32% genoemd (bron: [OECD, 2025](https://www.oecd.org/en/publications/sme-digitalisation-for-competitiveness_197e3077-en.html)).",
       },
       {
         type: "p",
@@ -277,7 +293,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         type: "p",
-        text: "Van de Nederlandse microbedrijven die in 2025 AI gebruikten, zette 32,7% deze technologie in voor marketing en verkoop en 25,9% voor administratieve processen of bestuurstaken (bron: CBS, 2026). Tegelijkertijd gebruikte het grootste deel van de Nederlandse microbedrijven helemaal geen AI. Dat hoeft geen probleem te zijn.",
+        text: "Van de Nederlandse microbedrijven die in 2025 AI gebruikten, zette 32,7% deze technologie in voor marketing en verkoop en 25,9% voor administratieve processen of bestuurstaken (bron: [CBS, 2026](https://www.cbs.nl/nl-nl/longread/rapportages/2026/gebruik-van-ai-technologie-door-nederlandse-microbedrijven)). Tegelijkertijd gebruikte het grootste deel van de Nederlandse microbedrijven helemaal geen AI. Dat hoeft geen probleem te zijn.",
       },
       {
         type: "p",
@@ -342,7 +358,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         type: "p",
-        text: "Bronnen: Eurostat, Key figures on European business (2026-editie); CBS, onderzoek naar het gebruik van AI-technologie door Nederlandse microbedrijven (16 maart 2026); OECD, SME Digitalisation for Competitiveness — de D4SME Survey (2025) en Digitalisation of SMEs.",
+        text: "Bronnen: [Eurostat, Key figures on European business (2026-editie)](https://ec.europa.eu/eurostat/web/products-eurostat-news/w/wdn-20260528-1); [CBS, onderzoek naar het gebruik van AI-technologie door Nederlandse microbedrijven (16 maart 2026)](https://www.cbs.nl/nl-nl/longread/rapportages/2026/gebruik-van-ai-technologie-door-nederlandse-microbedrijven); [OECD, SME Digitalisation for Competitiveness — de D4SME Survey (2025)](https://www.oecd.org/en/publications/sme-digitalisation-for-competitiveness_197e3077-en.html) en [Digitalisation of SMEs](https://www.oecd.org/digital/sme/).",
       },
     ],
   },
@@ -392,7 +408,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         type: "p",
-        text: "Dat idee zien we ook terug in onderzoek van de International Labour Organization. De ILO concludeert dat de invloed van AI op werk waarschijnlijk vaker leidt tot verandering van taken binnen een functie dan tot volledige vervanging van functies. Administratieve beroepen en werkzaamheden zoals data-invoer en boekhoudkundige verwerking behoren daarbij tot de werkzaamheden met de hoogste blootstelling aan automatisering (bron: ILO, 2025).",
+        text: "Dat idee zien we ook terug in onderzoek van de International Labour Organization. De ILO concludeert dat de invloed van AI op werk waarschijnlijk vaker leidt tot verandering van taken binnen een functie dan tot volledige vervanging van functies. Administratieve beroepen en werkzaamheden zoals data-invoer en boekhoudkundige verwerking behoren daarbij tot de werkzaamheden met de hoogste blootstelling aan automatisering (bron: [ILO, 2025](https://www.ilo.org/publications/generative-ai-and-jobs-refined-global-index-occupational-exposure)).",
       },
       { type: "h2", text: "1. Gegevens handmatig overnemen" },
       {
@@ -409,7 +425,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         type: "p",
-        text: "Dat bespaart niet alleen handelingen, maar verkleint ook de kans dat informatie verkeerd wordt overgenomen. Ook onderzoek van McKinsey naar duizenden verschillende werkzaamheden wijst gegevens verzamelen en verwerken al langere tijd aan als activiteiten met relatief veel automatiseringspotentieel (bron: McKinsey Global Institute).",
+        text: "Dat bespaart niet alleen handelingen, maar verkleint ook de kans dat informatie verkeerd wordt overgenomen. Ook onderzoek van McKinsey naar duizenden verschillende werkzaamheden wijst gegevens verzamelen en verwerken al langere tijd aan als activiteiten met relatief veel automatiseringspotentieel (bron: [McKinsey Global Institute](https://www.mckinsey.com/featured-insights/future-of-work/ai-automation-and-the-future-of-work-ten-things-to-solve-for)).",
       },
       { type: "h2", text: "2. Incomplete aanvragen controleren en aanvullen" },
       {
@@ -486,7 +502,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         type: "p",
-        text: "Dat sluit ook aan bij recente Nederlandse cijfers. Het CBS onderzocht in 2025 het AI-gebruik bij Nederlandse microbedrijven met 2 tot 9 werkzame personen. Van de microbedrijven die AI gebruikten, zette 25,9% AI in voor administratieve processen of bestuurstaken. Marketing en verkoop stonden met 32,7% op de eerste plaats (bron: CBS, 2026).",
+        text: "Dat sluit ook aan bij recente Nederlandse cijfers. Het CBS onderzocht in 2025 het AI-gebruik bij Nederlandse microbedrijven met 2 tot 9 werkzame personen. Van de microbedrijven die AI gebruikten, zette 25,9% AI in voor administratieve processen of bestuurstaken. Marketing en verkoop stonden met 32,7% op de eerste plaats (bron: [CBS, 2026](https://www.cbs.nl/nl-nl/longread/rapportages/2026/gebruik-van-ai-technologie-door-nederlandse-microbedrijven)).",
       },
       {
         type: "p",
@@ -494,7 +510,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         type: "p",
-        text: "Ook breder neemt automatisering een belangrijkere plaats in bij Nederlandse bedrijven. Uit de Conjunctuurenquête Nederland van april 2026 bleek dat bedrijven met personeelstekorten automatisering steeds vaker als maatregel inzetten. Van alle bedrijven had 64% last van personeelstekorten; voor bijna de helft van de bedrijven mét een personeelstekort was meer automatiseren de belangrijkste maatregel (bron: CBS, 3 juni 2026).",
+        text: "Ook breder neemt automatisering een belangrijkere plaats in bij Nederlandse bedrijven. Uit de Conjunctuurenquête Nederland van april 2026 bleek dat bedrijven met personeelstekorten automatisering steeds vaker als maatregel inzetten. Van alle bedrijven had 64% last van personeelstekorten; voor bijna de helft van de bedrijven mét een personeelstekort was meer automatiseren de belangrijkste maatregel (bron: [CBS, 3 juni 2026](https://www.cbs.nl/nl-nl/nieuws/2026/23/bedrijven-zetten-meer-in-op-automatisering-door-personeelstekort)).",
       },
       { type: "h2", text: "Wat moet je juist niet als eerste automatiseren?" },
       {
@@ -554,7 +570,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         type: "p",
-        text: "Onderzoek van de OECD onder mkb-bedrijven laat zien dat bedrijven die AI gebruiken vooral waarde ervaren wanneer technologie praktisch werk verbetert. In de 2025 D4SME Survey gaf 43% van de AI-gebruikende respondenten aan een gematigde impact te ervaren, bijvoorbeeld door minder handmatige taken of een hogere nauwkeurigheid. Nog eens 18% rapporteerde een duidelijke verbetering in efficiëntie, productiviteit of besluitvorming. Slechts 6% noemde de impact echt transformerend (bron: OECD, 2025).",
+        text: "Onderzoek van de OECD onder mkb-bedrijven laat zien dat bedrijven die AI gebruiken vooral waarde ervaren wanneer technologie praktisch werk verbetert. In de 2025 D4SME Survey gaf 43% van de AI-gebruikende respondenten aan een gematigde impact te ervaren, bijvoorbeeld door minder handmatige taken of een hogere nauwkeurigheid. Nog eens 18% rapporteerde een duidelijke verbetering in efficiëntie, productiviteit of besluitvorming. Slechts 6% noemde de impact echt transformerend (bron: [OECD, 2025](https://www.oecd.org/en/publications/sme-digitalisation-for-competitiveness_197e3077-en.html)).",
       },
       {
         type: "p",
@@ -566,7 +582,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         type: "p",
-        text: "Bronnen: CBS, Gebruik van AI-technologie door Nederlandse microbedrijven (2026) en Bedrijven zetten meer in op automatisering door personeelstekort (3 juni 2026); OECD, SME Digitalisation for Competitiveness — de 2025 D4SME Survey; International Labour Organization, Generative AI and Jobs: A Refined Global Index of Occupational Exposure (2025); McKinsey Global Institute, AI, automation, and the future of work.",
+        text: "Bronnen: [CBS, Gebruik van AI-technologie door Nederlandse microbedrijven (2026)](https://www.cbs.nl/nl-nl/longread/rapportages/2026/gebruik-van-ai-technologie-door-nederlandse-microbedrijven) en [Bedrijven zetten meer in op automatisering door personeelstekort (3 juni 2026)](https://www.cbs.nl/nl-nl/nieuws/2026/23/bedrijven-zetten-meer-in-op-automatisering-door-personeelstekort); [OECD, SME Digitalisation for Competitiveness — de 2025 D4SME Survey](https://www.oecd.org/en/publications/sme-digitalisation-for-competitiveness_197e3077-en.html); [International Labour Organization, Generative AI and Jobs: A Refined Global Index of Occupational Exposure (2025)](https://www.ilo.org/publications/generative-ai-and-jobs-refined-global-index-occupational-exposure); [McKinsey Global Institute, AI, automation, and the future of work](https://www.mckinsey.com/featured-insights/future-of-work/ai-automation-and-the-future-of-work-ten-things-to-solve-for).",
       },
     ],
   },

@@ -81,14 +81,21 @@ export function getSiteSections(): SiteSection[] {
     },
     {
       title: "Cases",
-      pages: cases.map((c) => ({
-        title: `${c.client}: ${c.title}`,
-        path: c.href,
-        lastmod: changed(
-          `src/routes${c.href.replace(/\//g, ".").replace(/^\./, "/")}.tsx`,
-          "src/lib/cases.ts",
-        ),
-      })),
+      // Alleen cases met een eigen pagina horen in de sitemap.
+      pages: cases.flatMap((c) =>
+        c.href
+          ? [
+              {
+                title: `${c.client}: ${c.title}`,
+                path: c.href,
+                lastmod: changed(
+                  `src/routes${c.href.replace(/\//g, ".").replace(/^\./, "/")}.tsx`,
+                  "src/lib/cases.ts",
+                ),
+              },
+            ]
+          : [],
+      ),
     },
     {
       title: "Blog",

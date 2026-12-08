@@ -220,7 +220,7 @@ export const solutions: Solution[] = [
         a: "Dan zet je de status van de offerte op bijgewerkt en stoppen de herinneringen. De opvolging volgt wat er echt gebeurt, niet een vast schema dat doorloopt.",
       },
     ],
-    image: "/oplossingen/opl-5.png",
+    image: "/oplossingen/opl-5.jpg",
     imageAlt: "Ondernemer aan de telefoon die aantekeningen maakt achter zijn laptop",
   },
 ];

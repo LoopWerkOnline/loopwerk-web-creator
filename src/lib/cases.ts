@@ -14,10 +14,11 @@ export type CaseStudy = {
   result: string;
   /** Optionele kernregel, als eerste getoond op de case-kaart. */
   highlight?: string;
-  image: string;
-  imageAlt: string;
-  /** Interne route naar de volledige case. */
-  href: string;
+  /** Optioneel: zonder beeld en zonder logo toont de kaart de klantnaam in een rustig vlak. */
+  image?: string;
+  imageAlt?: string;
+  /** Interne route naar de volledige case. Optioneel: niet elke case heeft (al) een eigen pagina. */
+  href?: string;
   liveUrl?: string;
   status: "live" | "in-productie";
 };
@@ -68,5 +69,15 @@ export const cases: CaseStudy[] = [
     href: "/cases/sspw-zwembadconfigurator",
     liveUrl: SSPW_CONFIGURATOR_URL,
     status: "live",
+  },
+  {
+    slug: "s-janssen-tegelwerken",
+    client: "S. Janssen Tegelwerken",
+    title: "Opname-app voor badkamerrenovaties",
+    description:
+      "Stijn neemt een badkamerrenovatie op bij de klant thuis. Met de app lopen ze samen alle stappen door, van sloopwerk en leidingwerk tot tegelwerk en kitwerk, en ligt alles meteen vast in plaats van op losse notities.",
+    result:
+      "Na het bezoek staat er een voorlopige prijsindicatie op basis van zijn eigen prijslijst en gaat de concept-offerte rechtstreeks naar Moneybird.",
+    status: "in-productie",
   },
 ];

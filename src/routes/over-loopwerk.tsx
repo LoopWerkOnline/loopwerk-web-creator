@@ -3,6 +3,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Section, Eyebrow } from "@/components/Section";
 import { ThreePillars } from "@/components/infographics";
 import { Reveal } from "@/components/Reveal";
+import { SITE_URL } from "@/lib/schema";
 
 const title = "Over LoopWerk | praktische tools voor Nederlandse bedrijven";
 const description =
@@ -15,6 +16,7 @@ export const Route = createFileRoute("/over-loopwerk")({
       { name: "description", content: description },
       { property: "og:title", content: title },
       { property: "og:description", content: description },
+      { property: "og:image", content: `${SITE_URL}/og/og-team.jpg` },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -127,45 +129,47 @@ function OverLoopwerk() {
         <div className="mt-12 grid gap-8 sm:grid-cols-3">
           {team.map((member, i) => (
             <Reveal key={member.name} delay={i * 0.08}>
-              <div className="flip-scene aspect-[3/4] w-full" tabIndex={0}>
-                <div className="flip-inner h-full w-full">
-                  {teamPhotos.includes(member.photo) ? (
-                    <div className="flip-face absolute inset-0 overflow-hidden rounded-2xl border border-line bg-[#2b1a10]">
-                      <img
-                        src={`/team/${member.photo}`}
-                        alt={`${member.name}, ${member.role.toLowerCase()} LoopWerk`}
-                        loading="lazy"
-                        className="absolute inset-0 h-full w-full object-cover object-top"
-                      />
-                      <div
-                        className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-[#1c110a]/90 via-[#1c110a]/40 to-transparent"
-                        aria-hidden="true"
-                      />
-                      <div className="absolute inset-x-0 bottom-0 p-6">
-                        <p className="font-display text-2xl text-cream">{member.name}</p>
-                        <p className="mt-1 text-sm text-cream/75">{member.role}</p>
+              <div id={member.photo.replace(".webp", "")} className="scroll-mt-28">
+                <div className="flip-scene aspect-[3/4] w-full" tabIndex={0}>
+                  <div className="flip-inner h-full w-full">
+                    {teamPhotos.includes(member.photo) ? (
+                      <div className="flip-face absolute inset-0 overflow-hidden rounded-2xl border border-line bg-[#2b1a10]">
+                        <img
+                          src={`/team/${member.photo}`}
+                          alt={`${member.name}, ${member.role.toLowerCase()} LoopWerk`}
+                          loading="lazy"
+                          className="absolute inset-0 h-full w-full object-cover object-top"
+                        />
+                        <div
+                          className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-[#1c110a]/90 via-[#1c110a]/40 to-transparent"
+                          aria-hidden="true"
+                        />
+                        <div className="absolute inset-x-0 bottom-0 p-6">
+                          <p className="font-display text-2xl text-cream">{member.name}</p>
+                          <p className="mt-1 text-sm text-cream/75">{member.role}</p>
+                        </div>
                       </div>
-                    </div>
-                  ) : (
-                    <div className="flip-face absolute inset-0 flex flex-col items-center justify-center gap-4 rounded-2xl border border-line bg-cream p-6 text-center">
-                      <span
-                        className="flex h-20 w-20 items-center justify-center rounded-full text-2xl font-semibold text-white"
-                        style={{ backgroundColor: member.color }}
-                        aria-hidden="true"
-                      >
-                        {member.initials}
-                      </span>
-                      <div>
-                        <p className="font-display text-xl text-ink">{member.name}</p>
-                        <p className="mt-1 text-sm text-ink/55">{member.role}</p>
+                    ) : (
+                      <div className="flip-face absolute inset-0 flex flex-col items-center justify-center gap-4 rounded-2xl border border-line bg-cream p-6 text-center">
+                        <span
+                          className="flex h-20 w-20 items-center justify-center rounded-full text-2xl font-semibold text-white"
+                          style={{ backgroundColor: member.color }}
+                          aria-hidden="true"
+                        >
+                          {member.initials}
+                        </span>
+                        <div>
+                          <p className="font-display text-xl text-ink">{member.name}</p>
+                          <p className="mt-1 text-sm text-ink/55">{member.role}</p>
+                        </div>
                       </div>
+                    )}
+                    <div className="flip-face flip-back absolute inset-0 flex flex-col items-center justify-center gap-3 rounded-2xl bg-ink-hero p-7 text-center">
+                      <p className="hand text-2xl leading-snug text-cream">"{member.quote}"</p>
+                      <p className="text-sm uppercase tracking-[0.14em] text-home-accent">
+                        {member.name}
+                      </p>
                     </div>
-                  )}
-                  <div className="flip-face flip-back absolute inset-0 flex flex-col items-center justify-center gap-3 rounded-2xl bg-ink-hero p-7 text-center">
-                    <p className="hand text-2xl leading-snug text-cream">"{member.quote}"</p>
-                    <p className="text-sm uppercase tracking-[0.14em] text-home-accent">
-                      {member.name}
-                    </p>
                   </div>
                 </div>
               </div>

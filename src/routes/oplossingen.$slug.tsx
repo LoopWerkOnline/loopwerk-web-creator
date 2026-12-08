@@ -30,6 +30,7 @@ export const Route = createFileRoute("/oplossingen/$slug")({
         { property: "og:title", content: t },
         { property: "og:description", content: d },
         { property: "og:type", content: "article" },
+        { property: "og:image", content: `${SITE_URL}/og/og-${loaderData.solution.slug}.jpg` },
         { name: "twitter:card", content: "summary_large_image" },
       ],
       scripts: [

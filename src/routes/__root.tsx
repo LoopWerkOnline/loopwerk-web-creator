@@ -107,7 +107,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:locale", content: "nl_NL" },
       // Google Search Console (openbare verificatiecode, geen geheim).
       { name: "google-site-verification", content: "5tVJV2s7YnpT70MagSk-KMXRnok6dQ_Lo6r2TntpUSk" },
-      { property: "og:image", content: `${SITE_URL}/hero/hero-kantoor.jpg` },
+      { property: "og:image", content: `${SITE_URL}/og/og-team.jpg` },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
     ],
     links: [
       {
@@ -149,6 +151,7 @@ const organizationSchema = {
   "@context": "https://schema.org",
   "@type": "Organization",
   name: "LoopWerk",
+  alternateName: ["Loopwerk Online", "Loopwerk Online vof"],
   url: SITE_URL,
   logo: `${SITE_URL}/favicon-512.png`,
   description:

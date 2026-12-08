@@ -22,7 +22,7 @@ export const legal = {
   },
   cookies: {
     updated: "2026-09-24",
-    reviewed: "2026-10-28",
+    reviewed: "2026-12-08",
     // Welke scripts en cookies er laden, en wanneer.
     watches: ["src/lib/tracking.ts", "src/components/CookieBanner.tsx", "src/routes/__root.tsx"],
   },

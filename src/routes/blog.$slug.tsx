@@ -42,10 +42,17 @@ export const Route = createFileRoute("/blog/$slug")({
           description: post.excerpt,
           image: `${SITE_URL}${post.image}`,
           datePublished: post.date,
-          dateModified: post.date,
+          dateModified: post.updated ?? post.date,
           inLanguage: "nl-NL",
           mainEntityOfPage: `${SITE_URL}/blog/${post.slug}`,
-          author: { "@type": "Person", name: post.author.name, jobTitle: post.author.role },
+          author: {
+            "@type": "Person",
+            name: post.author.name,
+            jobTitle: post.author.role,
+            url: `${SITE_URL}/over-loopwerk#${post.author.slug}`,
+            image: `${SITE_URL}/team/${post.author.slug}.webp`,
+            worksFor: { "@type": "Organization", name: "LoopWerk", url: SITE_URL },
+          },
           publisher,
         }),
         jsonLd(
@@ -72,15 +79,37 @@ function PostNotFound() {
   );
 }
 
+/** Zet [tekst](https://…) in lopende tekst om naar een link die in een nieuw tabblad opent. */
+function withLinks(text: string) {
+  const parts = text.split(/(\[[^\]]+\]\(https?:\/\/[^)\s]+\))/g);
+  return parts.map((part, i) => {
+    const m = part.match(/^\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)$/);
+    if (!m) return part;
+    return (
+      <a
+        key={i}
+        href={m[2]}
+        target="_blank"
+        rel="noopener"
+        className="text-forest underline underline-offset-4 hover:text-home-accent"
+      >
+        {m[1]}
+      </a>
+    );
+  });
+}
+
 function Avatar({ author }: { author: BlogAuthor }) {
   return (
-    <span
+    <img
+      src={`/team/${author.slug}.webp`}
+      alt=""
       aria-hidden="true"
-      className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-sm font-semibold text-white"
+      width={44}
+      height={44}
+      className="h-11 w-11 shrink-0 rounded-full object-cover object-top"
       style={{ backgroundColor: author.color }}
-    >
-      {author.initials}
-    </span>
+    />
   );
 }
 
@@ -115,7 +144,7 @@ function PromptBlock({ text }: { text: string }) {
 function Block({ block }: { block: BlogBlock }) {
   switch (block.type) {
     case "p":
-      return <p className="text-lg leading-relaxed text-ink/80">{block.text}</p>;
+      return <p className="text-lg leading-relaxed text-ink/80">{withLinks(block.text)}</p>;
     case "h2":
       return <h2 className="pt-8 text-3xl leading-tight">{block.text}</h2>;
     case "prompt":
@@ -138,7 +167,13 @@ function PostPage() {
         <div className="flex items-center gap-4">
           <Avatar author={post.author} />
           <div className="text-sm leading-snug">
-            <p className="font-semibold text-cream">{post.author.name}</p>
+            <Link
+              to="/over-loopwerk"
+              hash={post.author.slug}
+              className="font-semibold text-cream hover:underline"
+            >
+              {post.author.name}
+            </Link>
             <p className="text-cream/65">
               {formatDate(post.date)} · {post.readingMinutes} min lezen
             </p>
@@ -157,8 +192,15 @@ function PostPage() {
         <div className="mx-auto mt-14 flex max-w-2xl items-center gap-4 border-t border-line pt-8">
           <Avatar author={post.author} />
           <p className="text-sm text-ink/70">
-            Geschreven door <span className="font-semibold text-ink">{post.author.name}</span>,{" "}
-            {post.author.role.toLowerCase()} van LoopWerk.
+            Geschreven door{" "}
+            <Link
+              to="/over-loopwerk"
+              hash={post.author.slug}
+              className="font-semibold text-ink underline underline-offset-4 hover:text-home-accent"
+            >
+              {post.author.name}
+            </Link>
+            , {post.author.role.toLowerCase()} van LoopWerk.
           </p>
         </div>
 

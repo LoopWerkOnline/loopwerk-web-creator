@@ -3,9 +3,11 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Section, Eyebrow } from "@/components/Section";
 import { VideoFrame } from "@/components/VideoFrame";
 import { Reveal } from "@/components/Reveal";
+import { SITE_URL } from "@/lib/schema";
 import { CaseReviewBlock } from "@/components/CaseReview";
 import { SSPW_CONFIGURATOR_URL, SSPW_REVIEW } from "@/lib/cases";
-const demoVideo = "/cases/SSPW_configurator_demo_V2_HQ.mp4";
+const demoVideo = "/cases/sspw-configurator-demo.mp4";
+const demoPoster = "/cases/sspw-configurator-demo.jpg";
 
 const sspwZwembad = "/cases/sspw-belfeld.jpg";
 
@@ -22,6 +24,7 @@ export const Route = createFileRoute("/cases/sspw-zwembadconfigurator")({
       { name: "description", content: description },
       { property: "og:title", content: title },
       { property: "og:description", content: description },
+      { property: "og:image", content: `${SITE_URL}/og/og-sspw.jpg` },
       { property: "og:type", content: "article" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -173,6 +176,7 @@ function CaseSSPW() {
           <Reveal delay={0.1}>
             <VideoFrame
               src={demoVideo}
+              poster={demoPoster}
               alt="Demo van de SSPW-zwembadconfigurator: van opties kiezen tot complete aanvraag"
               label="Zwembadconfigurator demo"
               variant="dark"
