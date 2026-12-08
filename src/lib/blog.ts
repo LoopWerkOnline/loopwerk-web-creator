@@ -9,11 +9,15 @@
  */
 
 export type BlogBlock =
-  /** Lopende tekst. Een bron als link: [tekst](https://…) */
+  /** Lopende tekst. Een bron als link: [tekst](https://…); een interne link: [tekst](/cases) */
   | { type: "p"; text: string }
   | { type: "h2"; text: string }
   /** Een prompt die de lezer kan kopiëren. Tekst tussen [haken] vult de lezer zelf in. */
-  | { type: "prompt"; text: string };
+  | { type: "prompt"; text: string }
+  /** Een kleine rekentabel; scrolt op mobiel horizontaal. Lege cellen mogen (bv. een kolom om zelf in te vullen). */
+  | { type: "table"; head: string[]; rows: string[][] }
+  /** Bronnenlijst onderaan, in kleinere letters. Links als in "p". */
+  | { type: "sources"; items: string[] };
 
 export type BlogAuthor = {
   name: string;
@@ -67,6 +71,20 @@ export type BlogPost = {
   label: string;
   image: string;
   imageAlt: string;
+  /** CSS object-position voor hero en kaart (bv. "right"); standaard midden. */
+  imagePosition?: string;
+  /** Deelbeeld van 1200 × 630 (og:image). Zonder dit veld wordt `image` gebruikt. */
+  ogImage?: string;
+  /** Afwijkende titel voor delen op sociale media (og:title). */
+  ogTitle?: string;
+  /** Zoekwoorden voor de gestructureerde data. */
+  keywords?: string[];
+  /** Toon het excerpt bovenaan het artikel (standaard ja). Uit als het excerpt alleen voor de kaart is. */
+  excerptInArticle?: boolean;
+  /** Eigen tekst voor het blok "Verder praten" onderaan. */
+  cta?: { title: string; text: string };
+  /** Slugs voor "Lees ook"; anders de eerste andere blogs. */
+  related?: string[];
   body: BlogBlock[];
 };
 
@@ -586,6 +604,235 @@ export const blogPosts: BlogPost[] = [
       },
     ],
   },
+  {
+    slug: "wat-kost-handmatig-werk-per-jaar",
+    title: "Jouw jaar in herhaling: wat kostte handmatig werk je in 2026?",
+    seoTitle: "Wat kost handmatig werk per jaar? Reken het uit | LoopWerk",
+    ogTitle: "Je uur is €\u00a0500 waard. Waarom typ je dan adressen over?",
+    excerpt:
+      "Iedere app stuurt je in december een jaaroverzicht. Je werkdag niet. Reken uit wat herhaalwerk je dit jaar kostte, en waarom je uur van €\u00a0500 daar niet voor bedoeld is.",
+    excerptInArticle: false,
+    metaDescription:
+      "Reken in vijf minuten uit wat terugkerend handmatig werk je dit jaar kostte. Met een invulsom, echte cijfers en een eerste stap voor januari.",
+    keywords: [
+      "wat kost handmatig werk",
+      "terugkerend werk automatiseren",
+      "tijd besparen offertes",
+      "fouten handmatige invoer",
+    ],
+    date: "2026-12-08",
+    author: blogAuthors.levi,
+    readingMinutes: 7,
+    label: "Eerlijk advies",
+    image: "/blog/wat-kost-handmatig-werk-per-jaar.jpg",
+    imagePosition: "right",
+    ogImage: "/og/og-wat-kost-handmatig-werk-per-jaar.jpg",
+    imageAlt:
+      "Jaaroverzicht van een werkdag met kaartjes over steeds dezelfde vraag, kopiëren en plakken, en een uurtarief van 500 euro",
+    related: [
+      "6-terugkerende-werkzaamheden-die-je-het-beste-kunt-automatiseren",
+      "6-redenen-waarom-kleine-bedrijven-achterlopen-met-digitalisering",
+    ],
+    cta: {
+      title: "Liever niet alleen rekenen?",
+      text: "Vertel ons wat er nu handmatig gaat, dan zeggen we eerlijk of er iets te winnen valt. Of doe de scan en zie in een paar minuten waar in jouw proces de tijd blijft hangen.",
+    },
+    body: [
+      {
+        type: "p",
+        text: "Rond deze tijd krijg je ze weer: jaaroverzichten. Je muziekapp vertelt welk nummer je 212 keer draaide. Je hardloopapp telt je kilometers. Je bank laat zien hoeveel je bij de bakker liet.",
+      },
+      {
+        type: "p",
+        text: "Eén jaaroverzicht krijg je nooit: dat van je werkdag. Hoe vaak typte je dit jaar hetzelfde adres over? Hoe vaak stuurde je ‘kun je de maten nog even doorsturen?’ Hoeveel uur zat er in werk dat je in januari ook al deed, en in februari, en in maart?",
+      },
+      {
+        type: "p",
+        text: "Dus maken we hem zelf. Eerst de luchtige versie. Daarna de som, met echte cijfers en met het uurtarief dat iedere ondernemer in zijn hoofd heeft. En tot slot: wat je er in januari mee doet.",
+      },
+      { type: "h2", text: "Jouw 2026 in herhaling" },
+      { type: "p", text: "Geen echte cijfers, wel herkenbaar. Je vult ze zo zelf in." },
+      {
+        type: "p",
+        text: "Je meest gedraaide nummer: ‘Kun je de maten nog even doorsturen?’ Verstuurd: vaker dan je wil weten.",
+      },
+      {
+        type: "p",
+        text: "Je favoriete duo: Ctrl+C en Ctrl+V. Onafscheidelijk, van januari tot december.",
+      },
+      {
+        type: "p",
+        text: "Je genre van het jaar: pingpong. Mail heen, half antwoord terug, mail heen.",
+      },
+      {
+        type: "p",
+        text: "Je meest bezochte plek: het tabblad met de prijslijst. Nog net vóór je mailbox.",
+      },
+      {
+        type: "p",
+        text: "Je langste wachtrij: de aanvraag van vrijdagmiddag die pas dinsdag werd opgepakt.",
+      },
+      {
+        type: "p",
+        text: "Je verborgen talent: dezelfde offerte opnieuw opbouwen, maar dan net iets anders.",
+      },
+      {
+        type: "p",
+        text: "Lachen mag. Maar achter elk kaartje zit tijd. En tijd kun je uitrekenen.",
+      },
+      { type: "h2", text: "De som: wat kostte het je echt?" },
+      {
+        type: "p",
+        text: "Je hebt drie getallen nodig. Schat ze gerust grof; precies hoeft niet.",
+      },
+      {
+        type: "p",
+        text: "Hoe vaak per week komt het werk langs? Aanvragen, offertes, orders, planningen: kies er één.",
+      },
+      {
+        type: "p",
+        text: "Hoeveel minuten voorwerk zit er per keer in? Niet het vakwerk zelf, zoals het advies of de berekening die ervaring vraagt. Wel alles eromheen: uitvragen, nabellen, overtypen, zoeken.",
+      },
+      {
+        type: "p",
+        text: "Hoeveel weken per jaar werk je? Weet je het niet, reken dan met 46.",
+      },
+      {
+        type: "p",
+        text: "De som: keren per week × minuten × weken ÷ 60 = uren per jaar.",
+      },
+      {
+        type: "p",
+        text: "Een voorbeeld van een verzonnen installatiebedrijf, naast een lege kolom voor jou:",
+      },
+      {
+        type: "table",
+        head: ["", "Voorbeeld", "Jij"],
+        rows: [
+          ["Aanvragen per week", "15", ""],
+          ["Minuten voorwerk per aanvraag", "25", ""],
+          ["Werkweken per jaar", "46", ""],
+          ["Uren per jaar", "287,5", ""],
+          ["× kosten per uur", "€\u00a047,90", ""],
+          ["Kosten per jaar", "± €\u00a013.770", ""],
+        ],
+      },
+      {
+        type: "p",
+        text: "Dat is ruim zeven volle werkweken. Zeven weken per jaar alleen maar uitvragen, nabellen en overtypen. Waarschijnlijk langer dan je zomervakantie.",
+      },
+      {
+        type: "p",
+        text: "Waarom €\u00a047,90? Dat kostte een gewerkt uur een Nederlandse werkgever in 2025 gemiddeld, inclusief werkgeverslasten, volgens [Eurostat](https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Hourly_labour_costs). In jouw bedrijf kan dat hoger of lager zijn, dus vul gerust je eigen getal in. Werk je als eigenaar zelf mee? Reken dan met wat je uur waard is als je het aan een klant verkoopt.",
+      },
+      { type: "h2", text: "Je uur is €\u00a0500 waard. Toch?" },
+      {
+        type: "p",
+        text: "Je kent het wel. Vraag een ondernemer wat zijn uur waard is, en het antwoord komt zonder aarzelen: ‘Vijfhonderd euro.’ Minstens. Zeker als het over zijn eigen tijd gaat, en niet over zijn factuur.",
+      },
+      {
+        type: "p",
+        text: "Prima. Dan rekenen we daarmee. Het voorwerk uit het voorbeeld kostte je dit jaar dan €\u00a0143.750. Daar koop je een paar bedrijfsbussen van.",
+      },
+      {
+        type: "p",
+        text: "Nu het ongemakkelijke deel. Op het moment dat je een adres uit een mail overtypt in je offerteprogramma, doe je geen werk van €\u00a0500 per uur. Je doet werk waarvoor de wet [een minimum van €\u00a014,99 per uur](https://www.rijksoverheid.nl/themas/werk/minimumloon/bedragen-minimumloon/bedragen-minimumloon-2026) kent. Op dat moment ben je de duurste typist van Nederland: ruim 33 keer te duur voor de klus.",
+      },
+      {
+        type: "p",
+        text: "Dus als je uur echt €\u00a0500 waard is, geef je met elk uur overtypen €\u00a0500 weg. Aan werk dat iemand anders, of een systeem, voor een fractie daarvan doet.",
+      },
+      {
+        type: "p",
+        text: "Je uur is €\u00a0500 waard als je het besteedt aan werk van €\u00a0500: het advies, het lastige klantgesprek, de offerte waar ervaring in zit. De rest is herhaling, en herhaling hoort niet in jouw uurtarief.",
+      },
+      {
+        type: "p",
+        text: "We weten hoe het gaat, want wij deden het zelf ook. Toen we met LoopWerk begonnen, typten we elke nieuwe lead met de hand over in ons CRM: naam uit de mail, telefoonnummer uit de handtekening, adres van de website. Tot we op een vrijdagavond dezelfde man twee keer bleken te hebben ingevoerd. Eén keer als ‘Van den Berg’, één keer als ‘v.d. Berg’. Hij kreeg dus ook twee keer dezelfde mail, en mailde vriendelijk terug: ‘De eerste had ik al gelezen hoor.’ De duurste typisten van Nederland? Dat waren wij.",
+      },
+      { type: "h2", text: "Wat niet in de som staat" },
+      {
+        type: "p",
+        text: "De som hierboven is de nette versie. Drie dingen tellen niet mee, en die zijn soms duurder dan de uren zelf.",
+      },
+      {
+        type: "p",
+        text: "De foutjes. Zelfs bij simpele, routinematige handelingen gaat ongeveer één op de tweehonderd keer iets mis, blijkt uit [onderzoek naar menselijke fouten van Raymond Panko](https://arxiv.org/abs/0802.3457). Dat klinkt weinig. Maar wie bij 690 aanvragen per jaar telkens tien gegevens overtypt, doet dat bijna 7.000 keer. Met die vuistregel kom je op zo’n 35 foutjes per jaar: een huisnummer dat net niet klopt, een maat met een nul te veel, een prijs uit de lijst van vorig jaar. De meeste vang je op. Een paar niet, en die merk je pas als de klant belt. Eerlijk is eerlijk: dit is een ruwe schatting, geen meting.",
+      },
+      {
+        type: "p",
+        text: "De aanvragen die afkoelen. Een aanvraag op de stapel wordt niet beter. [Onderzoek in Harvard Business Review](https://hbr.org/2011/03/the-short-life-of-online-sales-leads) liet zien dat bedrijven die binnen een uur reageerden bijna zeven keer zo vaak een echt gesprek kregen als bedrijven die een uur later belden. Dat onderzoek is Amerikaans en uit 2011, dus de precieze cijfers liggen voor een Nederlandse installateur anders. Het principe niet: wie het eerst reageert, praat het eerst.",
+      },
+      {
+        type: "p",
+        text: "Het werk dat er niet van kwam. Elk uur overtypen is een uur dat niet naar advies, verkoop of je vak ging. En even iemand erbij aannemen is lastig. In het derde kwartaal van 2026 stonden er 92 vacatures open voor elke 100 werklozen, meldt het [CBS](https://www.cbs.nl/nl-nl/nieuws/2026/44/krapte-op-de-arbeidsmarkt-neemt-iets-af). Voor corona lag dat langjarig rond de 32, aldus [DNB](https://www.dnb.nl/actuele-economische-vraagstukken/arbeidsmarkt/). De krapte is minder dan in 2022, maar ruim is anders. Het werk slimmer inrichten gaat vaak sneller dan iemand vinden.",
+      },
+      { type: "h2", text: "Dus alles automatiseren? Nee." },
+      {
+        type: "p",
+        text: "Een jaaroverzicht is geen verwijt. Herhaling is niet altijd slecht. Soms zit je vakmanschap juist in dat herhaalwerk. En soms komt iets zo zelden langs dat automatiseren meer kost dan het oplevert.",
+      },
+      { type: "p", text: "Stel jezelf per taak drie vragen:" },
+      { type: "p", text: "Komt het minstens elke week terug?" },
+      { type: "p", text: "Gaat het elke keer grofweg hetzelfde?" },
+      { type: "p", text: "Is er weinig echte afweging nodig?" },
+      {
+        type: "p",
+        text: "Drie keer ja? Dan is het een goede kandidaat. Twee keer nee? Laat het lekker zo, of maak er een vaste checklist van. Soms is een goed Excel-sjabloon of een standaardmail al genoeg. Dat kost niks en scheelt meteen.",
+      },
+      {
+        type: "p",
+        text: "En AI? Handig voor rommelig voorwerk, zoals een mail lezen en zien dat de maten ontbreken. Niet voor je prijzen: daar wil je rekenregels die elke keer hetzelfde uitkomen.",
+      },
+      { type: "h2", text: "Wat je in januari doet: één week turven" },
+      {
+        type: "p",
+        text: "Goede voornemens werken slecht. Een turflijst werkt beter.",
+      },
+      {
+        type: "p",
+        text: "Kies één proces. Niet ‘de administratie’, maar iets concreets: van aanvraag tot offerte, of van order tot factuur.",
+      },
+      {
+        type: "p",
+        text: "Leg een week lang een briefje naast je toetsenbord. Of een notitie op je telefoon. Zet een streepje elke keer dat je iets overtypt, nabelt of opnieuw uitzoekt.",
+      },
+      {
+        type: "p",
+        text: "Schrijf bij elk streepje hoeveel minuten het kostte. Grof is goed genoeg.",
+      },
+      {
+        type: "p",
+        text: "Vul na die week de som opnieuw in. Nu met je eigen getallen in plaats van een schatting.",
+      },
+      {
+        type: "p",
+        text: "Dan heb je iets wat bijna niemand heeft: een nulmeting. Je weet waar je tijd zit. En als je iets verandert, zie je ook wat het opleverde.",
+      },
+      { type: "h2", text: "Hoe dat er in het echt uitziet" },
+      {
+        type: "p",
+        text: "Een voorbeeld uit ons eigen werk. Bij Sun Sauna & Poolworld kostte een offerte voor een zwembad zo’n 45 minuten. Nu kiezen klanten zelf maat, uitvoering en opties in een configurator, en rekenen vaste rekenregels de prijs uit. Zonder AI, met opzet. Resultaat: van 45 minuten naar 4 minuten per offerte. Zet dat maar eens in de som hierboven. [Bekijk de case.](/cases)",
+      },
+      { type: "h2", text: "Tot slot" },
+      {
+        type: "p",
+        text: "Volgend jaar rond deze tijd stuurt je muziekapp je weer een jaaroverzicht. Mooi als het jaaroverzicht van je werkdag dan ook wat leuker leest. Minder ‘kun je de maten nog even sturen’. Meer uren die echt €\u00a0500 waard zijn.",
+      },
+      { type: "h2", text: "Bronnen" },
+      {
+        type: "sources",
+        items: [
+          "[Eurostat – Hourly labour costs](https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Hourly_labour_costs): €\u00a047,90 per gewerkt uur in Nederland, 2025.",
+          "[Rijksoverheid – Bedragen minimumloon 2026](https://www.rijksoverheid.nl/themas/werk/minimumloon/bedragen-minimumloon/bedragen-minimumloon-2026): €\u00a014,99 per uur vanaf 1 juli 2026.",
+          "[CBS – Krapte op de arbeidsmarkt neemt iets af (30 oktober 2026)](https://www.cbs.nl/nl-nl/nieuws/2026/44/krapte-op-de-arbeidsmarkt-neemt-iets-af): 92 vacatures per 100 werklozen.",
+          "[DNB – Arbeidsmarkt en lonen](https://www.dnb.nl/actuele-economische-vraagstukken/arbeidsmarkt/): langjarig gemiddelde van 32 vóór corona.",
+          "[Oldroyd, McElheran & Elkington – The Short Life of Online Sales Leads, Harvard Business Review, 2011](https://hbr.org/2011/03/the-short-life-of-online-sales-leads).",
+          "[Raymond Panko – Spreadsheet Errors: What We Know. What We Think We Can Do., University of Hawaiʻi](https://arxiv.org/abs/0802.3457).",
+        ],
+      },
+    ],
+  },
 ];
 
 export function getPost(slug: string): BlogPost | undefined {
@@ -593,6 +840,9 @@ export function getPost(slug: string): BlogPost | undefined {
 }
 
 export function relatedPosts(post: BlogPost, count = 2): BlogPost[] {
+  if (post.related) {
+    return post.related.flatMap((slug) => getPost(slug) ?? []).slice(0, count);
+  }
   return blogPosts.filter((p) => p.slug !== post.slug).slice(0, count);
 }
 

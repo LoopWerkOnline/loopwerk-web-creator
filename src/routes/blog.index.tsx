@@ -52,6 +52,7 @@ function BlogIndex() {
                     src={p.image}
                     alt={p.imageAlt}
                     className="h-full w-full object-cover transition-transform duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.06] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                    style={p.imagePosition ? { objectPosition: p.imagePosition } : undefined}
                     loading="lazy"
                   />
                   <div
