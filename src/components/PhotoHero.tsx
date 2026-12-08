@@ -7,12 +7,12 @@ export function PhotoHero({
   eyebrow,
   title,
   children,
-  imagePosition,
+  aside,
 }: {
   image: string;
   imageAlt: string;
-  /** CSS object-position, bv. "right" als het beeld rechts zijn inhoud heeft. Standaard midden. */
-  imagePosition?: string | undefined;
+  /** Optioneel element rechts naast de tekst (alleen op grote schermen). */
+  aside?: ReactNode;
   eyebrow: ReactNode;
   title: ReactNode;
   children?: ReactNode;
@@ -23,7 +23,6 @@ export function PhotoHero({
         src={image}
         alt={imageAlt}
         className="absolute inset-0 -z-20 h-full w-full object-cover"
-        style={imagePosition ? { objectPosition: imagePosition } : undefined}
       />
       <div className="absolute inset-0 -z-10 bg-ink-hero/40" aria-hidden="true" />
       <div
@@ -34,7 +33,11 @@ export function PhotoHero({
         className="absolute inset-0 -z-10 bg-gradient-to-t from-ink-hero via-ink-hero/25 to-transparent"
         aria-hidden="true"
       />
-      <div className="relative mx-auto w-full max-w-6xl px-5 pb-14 pt-28 md:pb-16 md:pt-32">
+      <div
+        className={`relative mx-auto w-full max-w-6xl px-5 pb-14 pt-28 md:pb-16 md:pt-32 ${
+          aside ? "lg:grid lg:grid-cols-[minmax(0,1fr)_340px] lg:items-end lg:gap-16" : ""
+        }`}
+      >
         <div className="max-w-3xl">
           <p
             className="fade-up eyebrow text-sage"
@@ -54,6 +57,11 @@ export function PhotoHero({
             </div>
           ) : null}
         </div>
+        {aside ? (
+          <div className="fade-up hidden lg:block" style={{ animationDelay: "0.24s" }}>
+            {aside}
+          </div>
+        ) : null}
       </div>
     </section>
   );

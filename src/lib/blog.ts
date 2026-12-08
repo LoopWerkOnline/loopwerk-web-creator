@@ -17,7 +17,29 @@ export type BlogBlock =
   /** Een kleine rekentabel; scrolt op mobiel horizontaal. Lege cellen mogen (bv. een kolom om zelf in te vullen). */
   | { type: "table"; head: string[]; rows: string[][] }
   /** Bronnenlijst onderaan, in kleinere letters. Links als in "p". */
-  | { type: "sources"; items: string[] };
+  | { type: "sources"; items: string[] }
+  /** Kaartjes in de stijl van een jaaroverzicht (donkergroen, koperen label). */
+  | { type: "cards"; items: { label: string; text: string }[] }
+  /**
+   * Genummerde stappen of punten met een korte kop. "grid" = naast elkaar, "rows" = onder elkaar
+   * met de kop links (voor langere teksten).
+   */
+  | {
+      type: "steps";
+      layout: "grid" | "rows";
+      numbered?: boolean;
+      items: { title: string; text: string }[];
+    }
+  /** Een rekensom of formule, uitgelicht. */
+  | { type: "formula"; label: string; text: string }
+  /** Korte vragen om af te vinken. */
+  | { type: "checklist"; items: string[] }
+  /** Een persoonlijk verhaal of zijstap, in een kader. */
+  | { type: "aside"; text: string }
+  /** Foto over de volle breedte van de tekstkolom. */
+  | { type: "photo"; src: string; alt: string }
+  /** Voorbeeld met foto ernaast (bv. een case). */
+  | { type: "feature"; image: string; imageAlt: string; text: string };
 
 export type BlogAuthor = {
   name: string;
@@ -71,8 +93,6 @@ export type BlogPost = {
   label: string;
   image: string;
   imageAlt: string;
-  /** CSS object-position voor hero en kaart (bv. "right"); standaard midden. */
-  imagePosition?: string;
   /** Deelbeeld van 1200 × 630 (og:image). Zonder dit veld wordt `image` gebruikt. */
   ogImage?: string;
   /** Afwijkende titel voor delen op sociale media (og:title). */
@@ -81,6 +101,8 @@ export type BlogPost = {
   keywords?: string[];
   /** Toon het excerpt bovenaan het artikel (standaard ja). Uit als het excerpt alleen voor de kaart is. */
   excerptInArticle?: boolean;
+  /** Kaartjes rechts in de hero (alleen op grotere schermen). */
+  heroCards?: { label: string; text: string }[];
   /** Eigen tekst voor het blok "Verder praten" onderaan. */
   cta?: { title: string; text: string };
   /** Slugs voor "Lees ook"; anders de eerste andere blogs. */
@@ -624,11 +646,14 @@ export const blogPosts: BlogPost[] = [
     author: blogAuthors.levi,
     readingMinutes: 7,
     label: "Eerlijk advies",
-    image: "/blog/wat-kost-handmatig-werk-per-jaar.jpg",
-    imagePosition: "right",
+    image: "/oplossingen/opl-4.jpg",
     ogImage: "/og/og-wat-kost-handmatig-werk-per-jaar.jpg",
-    imageAlt:
-      "Jaaroverzicht van een werkdag met kaartjes over steeds dezelfde vraag, kopiëren en plakken, en een uurtarief van 500 euro",
+    imageAlt: "Rekenmachine en pen op een stapel papieren",
+    heroCards: [
+      { label: "Meest gedraaid", text: "‘Kun je de maten nog even doorsturen?’" },
+      { label: "Favoriete duo", text: "Ctrl+C en Ctrl+V" },
+      { label: "Uurtarief in je hoofd", text: "€\u00a0500" },
+    ],
     related: [
       "6-terugkerende-werkzaamheden-die-je-het-beste-kunt-automatiseren",
       "6-redenen-waarom-kleine-bedrijven-achterlopen-met-digitalisering",
@@ -653,28 +678,33 @@ export const blogPosts: BlogPost[] = [
       { type: "h2", text: "Jouw 2026 in herhaling" },
       { type: "p", text: "Geen echte cijfers, wel herkenbaar. Je vult ze zo zelf in." },
       {
-        type: "p",
-        text: "Je meest gedraaide nummer: ‘Kun je de maten nog even doorsturen?’ Verstuurd: vaker dan je wil weten.",
-      },
-      {
-        type: "p",
-        text: "Je favoriete duo: Ctrl+C en Ctrl+V. Onafscheidelijk, van januari tot december.",
-      },
-      {
-        type: "p",
-        text: "Je genre van het jaar: pingpong. Mail heen, half antwoord terug, mail heen.",
-      },
-      {
-        type: "p",
-        text: "Je meest bezochte plek: het tabblad met de prijslijst. Nog net vóór je mailbox.",
-      },
-      {
-        type: "p",
-        text: "Je langste wachtrij: de aanvraag van vrijdagmiddag die pas dinsdag werd opgepakt.",
-      },
-      {
-        type: "p",
-        text: "Je verborgen talent: dezelfde offerte opnieuw opbouwen, maar dan net iets anders.",
+        type: "cards",
+        items: [
+          {
+            label: "Je meest gedraaide nummer",
+            text: "‘Kun je de maten nog even doorsturen?’ Verstuurd: vaker dan je wil weten.",
+          },
+          {
+            label: "Je favoriete duo",
+            text: "Ctrl+C en Ctrl+V. Onafscheidelijk, van januari tot december.",
+          },
+          {
+            label: "Je genre van het jaar",
+            text: "pingpong. Mail heen, half antwoord terug, mail heen.",
+          },
+          {
+            label: "Je meest bezochte plek",
+            text: "het tabblad met de prijslijst. Nog net vóór je mailbox.",
+          },
+          {
+            label: "Je langste wachtrij",
+            text: "de aanvraag van vrijdagmiddag die pas dinsdag werd opgepakt.",
+          },
+          {
+            label: "Je verborgen talent",
+            text: "dezelfde offerte opnieuw opbouwen, maar dan net iets anders.",
+          },
+        ],
       },
       {
         type: "p",
@@ -686,20 +716,28 @@ export const blogPosts: BlogPost[] = [
         text: "Je hebt drie getallen nodig. Schat ze gerust grof; precies hoeft niet.",
       },
       {
-        type: "p",
-        text: "Hoe vaak per week komt het werk langs? Aanvragen, offertes, orders, planningen: kies er één.",
+        type: "steps",
+        layout: "grid",
+        numbered: true,
+        items: [
+          {
+            title: "Hoe vaak per week komt het werk langs?",
+            text: "Aanvragen, offertes, orders, planningen: kies er één.",
+          },
+          {
+            title: "Hoeveel minuten voorwerk zit er per keer in?",
+            text: "Niet het vakwerk zelf, zoals het advies of de berekening die ervaring vraagt. Wel alles eromheen: uitvragen, nabellen, overtypen, zoeken.",
+          },
+          {
+            title: "Hoeveel weken per jaar werk je?",
+            text: "Weet je het niet, reken dan met 46.",
+          },
+        ],
       },
       {
-        type: "p",
-        text: "Hoeveel minuten voorwerk zit er per keer in? Niet het vakwerk zelf, zoals het advies of de berekening die ervaring vraagt. Wel alles eromheen: uitvragen, nabellen, overtypen, zoeken.",
-      },
-      {
-        type: "p",
-        text: "Hoeveel weken per jaar werk je? Weet je het niet, reken dan met 46.",
-      },
-      {
-        type: "p",
-        text: "De som: keren per week × minuten × weken ÷ 60 = uren per jaar.",
+        type: "formula",
+        label: "De som",
+        text: "keren per week × minuten × weken ÷ 60 = uren per jaar.",
       },
       {
         type: "p",
@@ -747,7 +785,7 @@ export const blogPosts: BlogPost[] = [
         text: "Je uur is €\u00a0500 waard als je het besteedt aan werk van €\u00a0500: het advies, het lastige klantgesprek, de offerte waar ervaring in zit. De rest is herhaling, en herhaling hoort niet in jouw uurtarief.",
       },
       {
-        type: "p",
+        type: "aside",
         text: "We weten hoe het gaat, want wij deden het zelf ook. Toen we met LoopWerk begonnen, typten we elke nieuwe lead met de hand over in ons CRM: naam uit de mail, telefoonnummer uit de handtekening, adres van de website. Tot we op een vrijdagavond dezelfde man twee keer bleken te hebben ingevoerd. Eén keer als ‘Van den Berg’, één keer als ‘v.d. Berg’. Hij kreeg dus ook twee keer dezelfde mail, en mailde vriendelijk terug: ‘De eerste had ik al gelezen hoor.’ De duurste typisten van Nederland? Dat waren wij.",
       },
       { type: "h2", text: "Wat niet in de som staat" },
@@ -756,16 +794,22 @@ export const blogPosts: BlogPost[] = [
         text: "De som hierboven is de nette versie. Drie dingen tellen niet mee, en die zijn soms duurder dan de uren zelf.",
       },
       {
-        type: "p",
-        text: "De foutjes. Zelfs bij simpele, routinematige handelingen gaat ongeveer één op de tweehonderd keer iets mis, blijkt uit [onderzoek naar menselijke fouten van Raymond Panko](https://arxiv.org/abs/0802.3457). Dat klinkt weinig. Maar wie bij 690 aanvragen per jaar telkens tien gegevens overtypt, doet dat bijna 7.000 keer. Met die vuistregel kom je op zo’n 35 foutjes per jaar: een huisnummer dat net niet klopt, een maat met een nul te veel, een prijs uit de lijst van vorig jaar. De meeste vang je op. Een paar niet, en die merk je pas als de klant belt. Eerlijk is eerlijk: dit is een ruwe schatting, geen meting.",
-      },
-      {
-        type: "p",
-        text: "De aanvragen die afkoelen. Een aanvraag op de stapel wordt niet beter. [Onderzoek in Harvard Business Review](https://hbr.org/2011/03/the-short-life-of-online-sales-leads) liet zien dat bedrijven die binnen een uur reageerden bijna zeven keer zo vaak een echt gesprek kregen als bedrijven die een uur later belden. Dat onderzoek is Amerikaans en uit 2011, dus de precieze cijfers liggen voor een Nederlandse installateur anders. Het principe niet: wie het eerst reageert, praat het eerst.",
-      },
-      {
-        type: "p",
-        text: "Het werk dat er niet van kwam. Elk uur overtypen is een uur dat niet naar advies, verkoop of je vak ging. En even iemand erbij aannemen is lastig. In het derde kwartaal van 2026 stonden er 92 vacatures open voor elke 100 werklozen, meldt het [CBS](https://www.cbs.nl/nl-nl/nieuws/2026/44/krapte-op-de-arbeidsmarkt-neemt-iets-af). Voor corona lag dat langjarig rond de 32, aldus [DNB](https://www.dnb.nl/actuele-economische-vraagstukken/arbeidsmarkt/). De krapte is minder dan in 2022, maar ruim is anders. Het werk slimmer inrichten gaat vaak sneller dan iemand vinden.",
+        type: "steps",
+        layout: "rows",
+        items: [
+          {
+            title: "De foutjes.",
+            text: "Zelfs bij simpele, routinematige handelingen gaat ongeveer één op de tweehonderd keer iets mis, blijkt uit [onderzoek naar menselijke fouten van Raymond Panko](https://arxiv.org/abs/0802.3457). Dat klinkt weinig. Maar wie bij 690 aanvragen per jaar telkens tien gegevens overtypt, doet dat bijna 7.000 keer. Met die vuistregel kom je op zo’n 35 foutjes per jaar: een huisnummer dat net niet klopt, een maat met een nul te veel, een prijs uit de lijst van vorig jaar. De meeste vang je op. Een paar niet, en die merk je pas als de klant belt. Eerlijk is eerlijk: dit is een ruwe schatting, geen meting.",
+          },
+          {
+            title: "De aanvragen die afkoelen.",
+            text: "Een aanvraag op de stapel wordt niet beter. [Onderzoek in Harvard Business Review](https://hbr.org/2011/03/the-short-life-of-online-sales-leads) liet zien dat bedrijven die binnen een uur reageerden bijna zeven keer zo vaak een echt gesprek kregen als bedrijven die een uur later belden. Dat onderzoek is Amerikaans en uit 2011, dus de precieze cijfers liggen voor een Nederlandse installateur anders. Het principe niet: wie het eerst reageert, praat het eerst.",
+          },
+          {
+            title: "Het werk dat er niet van kwam.",
+            text: "Elk uur overtypen is een uur dat niet naar advies, verkoop of je vak ging. En even iemand erbij aannemen is lastig. In het derde kwartaal van 2026 stonden er 92 vacatures open voor elke 100 werklozen, meldt het [CBS](https://www.cbs.nl/nl-nl/nieuws/2026/44/krapte-op-de-arbeidsmarkt-neemt-iets-af). Voor corona lag dat langjarig rond de 32, aldus [DNB](https://www.dnb.nl/actuele-economische-vraagstukken/arbeidsmarkt/). De krapte is minder dan in 2022, maar ruim is anders. Het werk slimmer inrichten gaat vaak sneller dan iemand vinden.",
+          },
+        ],
       },
       { type: "h2", text: "Dus alles automatiseren? Nee." },
       {
@@ -773,9 +817,14 @@ export const blogPosts: BlogPost[] = [
         text: "Een jaaroverzicht is geen verwijt. Herhaling is niet altijd slecht. Soms zit je vakmanschap juist in dat herhaalwerk. En soms komt iets zo zelden langs dat automatiseren meer kost dan het oplevert.",
       },
       { type: "p", text: "Stel jezelf per taak drie vragen:" },
-      { type: "p", text: "Komt het minstens elke week terug?" },
-      { type: "p", text: "Gaat het elke keer grofweg hetzelfde?" },
-      { type: "p", text: "Is er weinig echte afweging nodig?" },
+      {
+        type: "checklist",
+        items: [
+          "Komt het minstens elke week terug?",
+          "Gaat het elke keer grofweg hetzelfde?",
+          "Is er weinig echte afweging nodig?",
+        ],
+      },
       {
         type: "p",
         text: "Drie keer ja? Dan is het een goede kandidaat. Twee keer nee? Laat het lekker zo, of maak er een vaste checklist van. Soms is een goed Excel-sjabloon of een standaardmail al genoeg. Dat kost niks en scheelt meteen.",
@@ -790,20 +839,32 @@ export const blogPosts: BlogPost[] = [
         text: "Goede voornemens werken slecht. Een turflijst werkt beter.",
       },
       {
-        type: "p",
-        text: "Kies één proces. Niet ‘de administratie’, maar iets concreets: van aanvraag tot offerte, of van order tot factuur.",
+        type: "photo",
+        src: "/oplossingen/oplossing-6.jpg",
+        alt: "Iemand die staand aantekeningen maakt in een notitieboekje",
       },
       {
-        type: "p",
-        text: "Leg een week lang een briefje naast je toetsenbord. Of een notitie op je telefoon. Zet een streepje elke keer dat je iets overtypt, nabelt of opnieuw uitzoekt.",
-      },
-      {
-        type: "p",
-        text: "Schrijf bij elk streepje hoeveel minuten het kostte. Grof is goed genoeg.",
-      },
-      {
-        type: "p",
-        text: "Vul na die week de som opnieuw in. Nu met je eigen getallen in plaats van een schatting.",
+        type: "steps",
+        layout: "grid",
+        numbered: true,
+        items: [
+          {
+            title: "Kies één proces.",
+            text: "Niet ‘de administratie’, maar iets concreets: van aanvraag tot offerte, of van order tot factuur.",
+          },
+          {
+            title: "Leg een week lang een briefje naast je toetsenbord.",
+            text: "Of een notitie op je telefoon. Zet een streepje elke keer dat je iets overtypt, nabelt of opnieuw uitzoekt.",
+          },
+          {
+            title: "Schrijf bij elk streepje hoeveel minuten het kostte.",
+            text: "Grof is goed genoeg.",
+          },
+          {
+            title: "Vul na die week de som opnieuw in.",
+            text: "Nu met je eigen getallen in plaats van een schatting.",
+          },
+        ],
       },
       {
         type: "p",
@@ -811,7 +872,9 @@ export const blogPosts: BlogPost[] = [
       },
       { type: "h2", text: "Hoe dat er in het echt uitziet" },
       {
-        type: "p",
+        type: "feature",
+        image: "/cases/sspw-belfeld.jpg",
+        imageAlt: "Tuin met zwembad bij een woning met rieten dak",
         text: "Een voorbeeld uit ons eigen werk. Bij Sun Sauna & Poolworld kostte een offerte voor een zwembad zo’n 45 minuten. Nu kiezen klanten zelf maat, uitvoering en opties in een configurator, en rekenen vaste rekenregels de prijs uit. Zonder AI, met opzet. Resultaat: van 45 minuten naar 4 minuten per offerte. Zet dat maar eens in de som hierboven. [Bekijk de case.](/cases)",
       },
       { type: "h2", text: "Tot slot" },
