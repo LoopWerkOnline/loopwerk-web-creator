@@ -665,7 +665,7 @@ export const blogPosts: BlogPost[] = [
     body: [
       {
         type: "p",
-        text: "Rond deze tijd krijg je ze weer: jaaroverzichten. Je bank laat zien hoeveel broodjes je tussen de middag haalde, omdat je weer eens geen zin had in boterhammen. En op je telefoon komt van iedereen de Spotify Wrapped voorbij. Leuk voor ze, maar jou zegt het helemaal niks.",
+        text: "Rond deze tijd krijg je ze weer: jaaroverzichten. Je bank laat zien hoeveel broodjes je tussen de middag haalde, omdat je weer eens geen zin had in boterhammen. En op je telefoon komt van iedereen de Spotify Wrapped voorbij. Dit interesseert jou helemaal niks.",
       },
       {
         type: "p",
@@ -673,10 +673,13 @@ export const blogPosts: BlogPost[] = [
       },
       {
         type: "p",
-        text: "Dus maken we hem zelf. Eerst de luchtige versie. Daarna de som, met echte cijfers en met het uurtarief dat iedere ondernemer in zijn hoofd heeft. En tot slot: wat je er in januari mee doet.",
+        text: "Dus maken we hem zelf. Eerst de luchtige versie, in Wrapped-stijl. Daarna de som, met echte cijfers en met het uurtarief dat iedere ondernemer in zijn hoofd heeft. En tot slot: wat je er in januari mee doet.",
       },
-      { type: "h2", text: "Jouw 2026 in herhaling" },
-      { type: "p", text: "Geen echte cijfers, wel herkenbaar. Je vult ze zo zelf in." },
+      { type: "h2", text: "Jouw werkdag, Wrapped" },
+      {
+        type: "p",
+        text: "Stel dat je werkdag ook een jaaroverzicht had. Geen echte cijfers, maar je herkent ze vast.",
+      },
       {
         type: "cards",
         items: [
@@ -708,7 +711,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         type: "p",
-        text: "Lachen mag. Maar achter elk kaartje zit tijd. En tijd kun je uitrekenen.",
+        text: "Lachen mag. Maar anders dan bij Spotify zit achter elk kaartje tijd. En tijd kun je uitrekenen.",
       },
       { type: "h2", text: "De som: wat kostte het je echt?" },
       {
@@ -757,7 +760,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         type: "p",
-        text: "Dat is ruim zeven volle werkweken. Zeven weken per jaar alleen maar uitvragen, nabellen en overtypen. Waarschijnlijk langer dan je zomervakantie.",
+        text: "Dat is ruim zeven volle werkweken. Zeven weken per jaar alleen maar uitvragen, nabellen en overtypen. Waarschijnlijk langer dan je zomervakantie, en goed voor heel wat broodjes.",
       },
       {
         type: "p",
@@ -875,24 +878,12 @@ export const blogPosts: BlogPost[] = [
         type: "feature",
         image: "/cases/sspw-belfeld.jpg",
         imageAlt: "Tuin met zwembad bij een woning met rieten dak",
-        text: "Een voorbeeld uit ons eigen werk. Bij Sun Sauna & Poolworld kostte een offerte voor een zwembad zo’n 45 minuten. Nu kiezen klanten zelf maat, uitvoering en opties in een configurator, en rekenen vaste rekenregels de prijs uit. Zonder AI, met opzet. Resultaat: van 45 minuten naar 4 minuten per offerte. Zet dat maar eens in de som hierboven. [Bekijk de case.](/cases)",
+        text: "Een voorbeeld uit ons eigen werk. Bij Sun Sauna & Poolworld kostte een offerte voor een zwembad zo’n 45 minuten. Nu kiezen klanten zelf maat, uitvoering en opties in een configurator, en rekenen vaste rekenregels de prijs uit. Zonder AI, met opzet. Resultaat: van 45 minuten naar 4 minuten per offerte. Zet dat maar eens in de som hierboven. [Bekijk de case.](/cases/sspw-zwembadconfigurator)",
       },
-      { type: "h2", text: "Tot slot" },
+      { type: "h2", text: "Volgend jaar" },
       {
         type: "p",
-        text: "Volgend jaar rond deze tijd stuurt je muziekapp je weer een jaaroverzicht. Mooi als het jaaroverzicht van je werkdag dan ook wat leuker leest. Minder ‘kun je de maten nog even sturen’. Meer uren die echt €\u00a0500 waard zijn.",
-      },
-      { type: "h2", text: "Bronnen" },
-      {
-        type: "sources",
-        items: [
-          "[Eurostat – Hourly labour costs](https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Hourly_labour_costs): €\u00a047,90 per gewerkt uur in Nederland, 2025.",
-          "[Rijksoverheid – Bedragen minimumloon 2026](https://www.rijksoverheid.nl/themas/werk/minimumloon/bedragen-minimumloon/bedragen-minimumloon-2026): €\u00a014,99 per uur vanaf 1 juli 2026.",
-          "[CBS – Krapte op de arbeidsmarkt neemt iets af (30 oktober 2026)](https://www.cbs.nl/nl-nl/nieuws/2026/44/krapte-op-de-arbeidsmarkt-neemt-iets-af): 92 vacatures per 100 werklozen.",
-          "[DNB – Arbeidsmarkt en lonen](https://www.dnb.nl/actuele-economische-vraagstukken/arbeidsmarkt/): langjarig gemiddelde van 32 vóór corona.",
-          "[Oldroyd, McElheran & Elkington – The Short Life of Online Sales Leads, Harvard Business Review, 2011](https://hbr.org/2011/03/the-short-life-of-online-sales-leads).",
-          "[Raymond Panko – Spreadsheet Errors: What We Know. What We Think We Can Do., University of Hawaiʻi](https://arxiv.org/abs/0802.3457).",
-        ],
+        text: "Volgend jaar rond deze tijd komen de Wrapped-overzichten gewoon weer voorbij, en laat je bank je opnieuw zien hoeveel broodjes je haalde. Daar verandert weinig aan. Maar het jaaroverzicht van je werkdag mag er dan anders uitzien: minder ‘kun je de maten nog even doorsturen’, minder overtypen, en meer uren die echt €\u00a0500 waard zijn.",
       },
     ],
   },
