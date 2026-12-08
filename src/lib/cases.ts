@@ -78,6 +78,6 @@ export const cases: CaseStudy[] = [
       "Stijn neemt een badkamerrenovatie op bij de klant thuis. Met de app lopen ze samen alle stappen door, van sloopwerk en leidingwerk tot tegelwerk en kitwerk, en ligt alles meteen vast in plaats van op losse notities.",
     result:
       "Na het bezoek staat er een voorlopige prijsindicatie op basis van zijn eigen prijslijst en gaat de concept-offerte rechtstreeks naar Moneybird.",
-    status: "in-productie",
+    status: "live",
   },
 ];
