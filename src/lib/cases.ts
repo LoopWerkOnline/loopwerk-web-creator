@@ -59,7 +59,7 @@ export const cases: CaseStudy[] = [
     logo: "/cases/sspw-logo.png",
     logoAlt: "Logo van Sun Sauna & Poolworld",
     title: "Zwembadconfigurator",
-    highlight: "Van 45 naar 3 minuten per offerte.",
+    highlight: "Van 45 naar 4 minuten per offerte.",
     description:
       "Bezoekers stellen in drie stappen zelf hun zwembad samen, zien wat standaard inbegrepen is en krijgen een realistische prijsindicatie.",
     result:
@@ -73,6 +73,11 @@ export const cases: CaseStudy[] = [
   {
     slug: "s-janssen-tegelwerken",
     client: "S. Janssen Tegelwerken",
+    logo: "/cases/s-janssen-logo.png",
+    logoAlt: "Logo van S. Janssen Tegelwerken",
+    image: "/cases/s-janssen-badkamer.jpg",
+    imageAlt:
+      "Gerenoveerde badkamer met grote grijze wandtegels, ligbad en zwarte kranen, werk van S. Janssen Tegelwerken",
     title: "Opname-app voor badkamerrenovaties",
     description:
       "Stijn neemt een badkamerrenovatie op bij de klant thuis. Met de app lopen ze samen alle stappen door, van sloopwerk en leidingwerk tot tegelwerk en kitwerk, en ligt alles meteen vast in plaats van op losse notities.",

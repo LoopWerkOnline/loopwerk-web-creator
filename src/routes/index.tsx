@@ -19,7 +19,7 @@ const marqueeStats: { k: string; v: string }[] = [
   { k: "20 u", v: "handwerk weggehaald per maand" },
   { k: "3 stappen", v: "van klantvraag naar aanvraag" },
   { k: "1 tool", v: "al in gebruik vanaf dag één" },
-  { k: "45 → 3 min", v: "per offerte bij SSPW" },
+  { k: "45 → 4 min", v: "per offerte bij SSPW" },
 ];
 
 const marqueeQuotes: { text: string; author?: string }[] = [

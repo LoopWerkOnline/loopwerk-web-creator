@@ -64,7 +64,7 @@ function Cases() {
         <div className="space-y-8">
           {cases.map((c, i) => (
             <Reveal key={c.slug} delay={i * 0.08}>
-              <CaseCard c={c} />
+              <CaseCard c={c} flip={i % 2 === 1} />
             </Reveal>
           ))}
         </div>
