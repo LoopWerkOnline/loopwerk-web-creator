@@ -25,22 +25,37 @@ export const Route = createFileRoute("/blog/$slug")({
     const { post } = loaderData;
     const t = post.seoTitle ?? `${post.title} | LoopWerk`;
     const d = post.metaDescription ?? post.excerpt;
+    const ogTitle = post.ogTitle ?? t;
+    const image = `${SITE_URL}${post.ogImage ?? post.image}`;
     return {
       meta: [
         { title: t },
         { name: "description", content: d },
-        { property: "og:title", content: t },
+        { name: "robots", content: "index, follow" },
+        { property: "og:title", content: ogTitle },
         { property: "og:description", content: d },
         { property: "og:type", content: "article" },
-        { property: "og:image", content: `${SITE_URL}${post.image}` },
+        { property: "og:image", content: image },
+        ...(post.ogImage
+          ? [
+              { property: "og:image:width", content: "1200" },
+              { property: "og:image:height", content: "630" },
+              { property: "og:image:alt", content: post.imageAlt },
+            ]
+          : []),
+        { property: "article:published_time", content: post.date },
+        { property: "article:modified_time", content: post.updated ?? post.date },
+        { name: "twitter:title", content: ogTitle },
+        { name: "twitter:description", content: d },
+        { name: "twitter:image", content: image },
       ],
       scripts: [
         jsonLd({
           "@context": "https://schema.org",
           "@type": "BlogPosting",
           headline: post.title,
-          description: post.excerpt,
-          image: `${SITE_URL}${post.image}`,
+          description: d,
+          image,
           datePublished: post.date,
           dateModified: post.updated ?? post.date,
           inLanguage: "nl-NL",
@@ -54,6 +69,7 @@ export const Route = createFileRoute("/blog/$slug")({
             worksFor: { "@type": "Organization", name: "LoopWerk", url: SITE_URL },
           },
           publisher,
+          ...(post.keywords ? { keywords: post.keywords.join(", ") } : {}),
         }),
         jsonLd(
           breadcrumbs([
@@ -79,12 +95,26 @@ function PostNotFound() {
   );
 }
 
-/** Zet [tekst](https://…) in lopende tekst om naar een link die in een nieuw tabblad opent. */
+/**
+ * Zet [tekst](https://…) in lopende tekst om naar een link die in een nieuw tabblad opent,
+ * en [tekst](/pad) naar een interne link in hetzelfde tabblad.
+ */
 function withLinks(text: string) {
-  const parts = text.split(/(\[[^\]]+\]\(https?:\/\/[^)\s]+\))/g);
+  const parts = text.split(/(\[[^\]]+\]\((?:https?:\/\/|\/)[^)\s]*\))/g);
   return parts.map((part, i) => {
-    const m = part.match(/^\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)$/);
+    const m = part.match(/^\[([^\]]+)\]\(((?:https?:\/\/|\/)[^)\s]*)\)$/);
     if (!m) return part;
+    if (m[2]?.startsWith("/")) {
+      return (
+        <a
+          key={i}
+          href={m[2]}
+          className="text-forest underline underline-offset-4 hover:text-home-accent"
+        >
+          {m[1]}
+        </a>
+      );
+    }
     return (
       <a
         key={i}
@@ -141,6 +171,51 @@ function PromptBlock({ text }: { text: string }) {
   );
 }
 
+/** Rekentabel: scrolt op smalle schermen horizontaal in plaats van uit beeld te lopen. */
+function TableBlock({ head, rows }: { head: string[]; rows: string[][] }) {
+  return (
+    <div className="overflow-x-auto rounded-2xl border border-line bg-card">
+      <table className="w-full min-w-[320px] border-collapse text-left text-base">
+        <thead>
+          <tr className="border-b border-line">
+            {head.map((cell, i) => (
+              <th
+                key={i}
+                scope="col"
+                className={`px-4 py-3 font-semibold text-ink md:px-5 ${i ? "w-20 text-right md:w-28" : ""}`}
+              >
+                {cell}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((row, r) => (
+            <tr key={r} className="border-b border-line last:border-0">
+              {row.map((cell, i) =>
+                i === 0 ? (
+                  <th key={i} scope="row" className="px-4 py-3 font-normal text-ink/80 md:px-5">
+                    {cell}
+                  </th>
+                ) : (
+                  <td
+                    key={i}
+                    className={`whitespace-nowrap px-4 py-3 text-right tabular-nums text-ink md:px-5 ${
+                      i === row.length - 1 && !cell ? "bg-cream/60" : ""
+                    }`}
+                  >
+                    {cell}
+                  </td>
+                ),
+              )}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
 function Block({ block }: { block: BlogBlock }) {
   switch (block.type) {
     case "p":
@@ -149,6 +224,16 @@ function Block({ block }: { block: BlogBlock }) {
       return <h2 className="pt-8 text-3xl leading-tight">{block.text}</h2>;
     case "prompt":
       return <PromptBlock text={block.text} />;
+    case "table":
+      return <TableBlock head={block.head} rows={block.rows} />;
+    case "sources":
+      return (
+        <ul className="space-y-2 text-sm leading-relaxed text-ink/70">
+          {block.items.map((item, i) => (
+            <li key={i}>{withLinks(item)}</li>
+          ))}
+        </ul>
+      );
   }
 }
 
@@ -161,6 +246,7 @@ function PostPage() {
       <PhotoHero
         image={post.image}
         imageAlt={post.imageAlt}
+        imagePosition={post.imagePosition}
         eyebrow={post.label}
         title={post.title}
       >
@@ -183,7 +269,9 @@ function PostPage() {
 
       <Section tone="cream">
         <article className="mx-auto max-w-2xl space-y-6">
-          <p className="text-xl leading-relaxed text-ink">{post.excerpt}</p>
+          {post.excerptInArticle === false ? null : (
+            <p className="text-xl leading-relaxed text-ink">{post.excerpt}</p>
+          )}
           {post.body.map((block, i) => (
             <Block key={i} block={block} />
           ))}
@@ -230,10 +318,11 @@ function PostPage() {
         <Reveal>
           <Eyebrow tone="sage">Verder praten</Eyebrow>
           <h2 className="mt-6 max-w-3xl text-4xl leading-tight md:text-5xl">
-            Herken je dit in jullie proces?
+            {post.cta?.title ?? "Herken je dit in jullie proces?"}
           </h2>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-cream/75">
-            Vertel wat er nu handmatig gaat, dan zeggen wij eerlijk of er iets te winnen valt.
+            {post.cta?.text ??
+              "Vertel wat er nu handmatig gaat, dan zeggen wij eerlijk of er iets te winnen valt."}
           </p>
           <div className="mt-9 flex flex-wrap gap-3">
             <Link

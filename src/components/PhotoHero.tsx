@@ -7,9 +7,12 @@ export function PhotoHero({
   eyebrow,
   title,
   children,
+  imagePosition,
 }: {
   image: string;
   imageAlt: string;
+  /** CSS object-position, bv. "right" als het beeld rechts zijn inhoud heeft. Standaard midden. */
+  imagePosition?: string | undefined;
   eyebrow: ReactNode;
   title: ReactNode;
   children?: ReactNode;
@@ -20,6 +23,7 @@ export function PhotoHero({
         src={image}
         alt={imageAlt}
         className="absolute inset-0 -z-20 h-full w-full object-cover"
+        style={imagePosition ? { objectPosition: imagePosition } : undefined}
       />
       <div className="absolute inset-0 -z-10 bg-ink-hero/40" aria-hidden="true" />
       <div
